@@ -7,17 +7,17 @@ const faqs = [
   {
     question: 'Brauche ich für die häusliche Krankenpflege einen Pflegegrad?',
     answer:
-      'Nein. Häusliche Krankenpflege nach § 37 SGB V ist eine Leistung der Krankenkasse und unabhängig von einem Pflegegrad. Sie wird ärztlich verordnet – einen Pflegegrad benötigen Sie dafür nicht.',
+      'Für ärztlich verordnete Behandlungspflege ist in der Regel kein Pflegegrad nötig. Die Krankenkasse prüft die Voraussetzungen nach § 37 SGB V.',
   },
   {
     question: 'Wie lange wird häusliche Krankenpflege verordnet?',
     answer:
-      'Die Erstverordnung ist meist auf einige Tage bis Wochen befristet. Besteht der Bedarf weiter, stellt der Arzt eine Folgeverordnung aus. Wir behalten die Fristen für Sie im Blick.',
+      'Die Dauer hängt von der verordneten Maßnahme und dem Bedarf ab. Wenn die Versorgung weiterhin nötig ist, klären Sie eine Folgeverordnung mit der behandelnden Praxis.',
   },
   {
     question: 'Welche Zuzahlung fällt an?',
     answer:
-      'Erwachsene zahlen in der Regel 10 % der Kosten für die ersten 28 Tage im Kalenderjahr sowie 10 € je Verordnung. Wer die jährliche Belastungsgrenze erreicht, kann sich von Zuzahlungen befreien lassen.',
+      'Je nach Versicherungsstatus kann für Erwachsene eine gesetzliche Zuzahlung anfallen. Ihre Krankenkasse kann Ihnen sagen, welche Regelung und welche Befreiungsmöglichkeiten für Sie gelten.',
   },
 ];
 ---
@@ -25,9 +25,13 @@ const faqs = [
   slug={a.slug}
   title="Häusliche Krankenpflege (§ 37 SGB V): ärztlich verordnete Pflege zu Hause"
   description="Häusliche Krankenpflege einfach erklärt: Was die ärztlich verordnete Behandlungspflege umfasst, wie die Verordnung (Muster 12) abläuft, wer die Kosten trägt und welche Zuzahlung anfällt."
-  excerpt={a.excerpt}
+  excerpt="Häusliche Krankenpflege umfasst medizinisch notwendige Maßnahmen zu Hause. Meist braucht es eine ärztliche Verordnung und die Genehmigung der Krankenkasse."
   faqs={faqs}
   relatedServices={a.relatedServices}
+  sources={[
+    { label: "Gemeinsamer Bundesausschuss: Richtlinie zur häuslichen Krankenpflege", href: "https://www.g-ba.de/richtlinien/11/" },
+    { label: "§ 37 SGB V: Voraussetzungen und Zuzahlung", href: "https://www.gesetze-im-internet.de/sgb_5/__37.html" },
+  ]}
 >
   <p>
     Nach einer Operation, im Krankheitsfall oder bei chronischen Erkrankungen müssen viele
@@ -46,35 +50,33 @@ const faqs = [
     <li>Injektionen (z. B. Insulin) und Blutzuckerkontrolle</li>
     <li>Verbandwechsel und moderne Wundversorgung</li>
     <li>An- und Ausziehen von Kompressionsstrümpfen</li>
-    <li>Versorgung von Kathetern, Stoma oder Portsystemen</li>
   </ul>
   <p>
-    In bestimmten Fällen kann die Krankenkasse vorübergehend auch Grundpflege und hauswirtschaftliche
-    Versorgung übernehmen – etwa, wenn keine andere Person im Haushalt die Versorgung sicherstellen kann.
+    In bestimmten Fällen kann eine Verordnung zusätzlich Grundpflege und Hilfe im Haushalt umfassen.
+    Ob die Krankenkasse diese Leistungen übernimmt, hängt von den gesetzlichen Voraussetzungen ab.
   </p>
 
   <h2>So läuft die Verordnung ab</h2>
   <h3>1. Ärztliche Verordnung</h3>
   <p>
-    Ihr Haus- oder Facharzt stellt eine „Verordnung häuslicher Krankenpflege" aus (Formular Muster 12)
-    und legt fest, welche Maßnahmen wie oft nötig sind.
+    Ihre Arztpraxis stellt die Verordnung für häusliche Krankenpflege aus (Muster 12). Bei bestimmten
+    Maßnahmen können qualifizierte Pflegefachkräfte Häufigkeit und Dauer innerhalb des ärztlich
+    festgelegten Rahmens bestimmen.
   </p>
   <h3>2. Einreichen bei der Krankenkasse</h3>
   <p>
-    Die Verordnung wird bei der Krankenkasse eingereicht. Gerne übernehmen wir diesen Schritt für Sie.
+    Reichen Sie die Verordnung bei Ihrer Krankenkasse ein. Die Kasse prüft, welche Leistungen sie genehmigt.
   </p>
-  <h3>3. Genehmigung und Start</h3>
+  <h3>3. Versorgung abstimmen</h3>
   <p>
-    Nach der Genehmigung beginnt die Versorgung durch unsere Pflegefachkräfte – zuverlässig und
-    genau nach Verordnungsplan.
+    Klären Sie mit dem Pflegedienst, welche verordneten Leistungen er übernehmen kann und ab wann eine Versorgung möglich ist.
   </p>
 
   <h2>Wer trägt die Kosten?</h2>
   <p>
-    Die Kosten der häuslichen Krankenpflege übernimmt die <strong>Krankenkasse</strong> (SGB V).
-    Für Erwachsene fällt eine gesetzliche Zuzahlung an (10 % für die ersten 28 Tage im Jahr sowie
-    10 € je Verordnung). Wer die individuelle Belastungsgrenze erreicht, kann sich befreien lassen.
-    Die Abrechnung läuft direkt zwischen uns und Ihrer Kasse.
+    Die gesetzliche <strong>Krankenkasse</strong> trägt die Kosten für genehmigte Leistungen im vorgesehenen
+    Umfang. Für Erwachsene kann eine Zuzahlung anfallen. Einzelheiten dazu und zu einer möglichen
+    Befreiung erfahren Sie bei Ihrer Kasse.
   </p>
 
   <p>

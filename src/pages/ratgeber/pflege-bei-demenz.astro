@@ -7,17 +7,17 @@ const faqs = [
   {
     question: 'Welche Leistungen stehen Menschen mit Demenz zu?',
     answer:
-      'Mit einem anerkannten Pflegegrad stehen unter anderem Pflegesachleistungen, der Entlastungsbetrag von 131 € monatlich sowie Angebote zur Betreuung und Entlastung zur Verfügung. Bereits Pflegegrad 1 berechtigt zum Entlastungsbetrag.',
+      'Die Leistungen richten sich nach Pflegegrad und Wohnform. Bei häuslicher Pflege kommt bereits ab Pflegegrad 1 der Entlastungsbetrag für bestimmte Leistungen infrage. Ab Pflegegrad 2 können auch ambulante Pflegesachleistungen hinzukommen.',
   },
   {
-    question: 'Wie kann ich mich als pflegende Angehörige entlasten?',
+    question: 'Wie kann ich mich entlasten, wenn ich einen nahestehenden Menschen pflege?',
     answer:
-      'Nutzen Sie Betreuungs- und Entlastungsangebote, tauschen Sie sich in Angehörigengruppen aus und nehmen Sie Auszeiten über die Verhinderungs- oder Kurzzeitpflege wahr. Sich selbst zu schonen ist kein Egoismus – es erhält Ihre Kraft.',
+      'Betreuungsangebote, Austauschgruppen und eine Pflegeberatung können Angehörige entlasten. Wenn die Voraussetzungen erfüllt sind, kommen auch Verhinderungs- oder Kurzzeitpflege infrage.',
   },
   {
-    question: 'Wann ist Betreuung zu Hause nicht mehr ausreichend?',
+    question: 'Welche Wohn- und Betreuungsformen kommen bei Demenz infrage?',
     answer:
-      'Wenn Weglauftendenz, nächtliche Unruhe oder Selbstgefährdung zunehmen und eine sichere Versorgung allein zu Hause nicht mehr möglich ist, kann eine ambulant betreute Wohngemeinschaft eine geborgene Alternative sein. Was im Einzelfall passt, besprechen wir gerne mit Ihnen.',
+      'Welche Wohnform passt, hängt vom Unterstützungsbedarf und den Wünschen der betroffenen Person ab. Eine ambulant betreute Wohngemeinschaft ist eine von mehreren Möglichkeiten. Eine Pflegeberatung hilft bei der Orientierung.',
   },
 ];
 ---
@@ -25,9 +25,13 @@ const faqs = [
   slug={a.slug}
   title="Pflege bei Demenz: Menschen würdevoll zu Hause begleiten"
   description="Ratgeber Demenz: Wie Sie Menschen mit Demenz im Alltag begleiten, welche Unterstützungs- und Entlastungsangebote es gibt und wann eine betreute Wohngemeinschaft sinnvoll ist. Sozialstation Mobil Berlin."
-  excerpt={a.excerpt}
+  excerpt="Vertraute Abläufe, verständliche Kommunikation und eine gut gestaltete Wohnung können Menschen mit Demenz im Alltag unterstützen. Für pflegende Angehörige gibt es Beratungs- und Entlastungsangebote."
   faqs={faqs}
   relatedServices={a.relatedServices}
+  sources={[
+    { label: "gesund.bund.de: Pflege von Menschen mit Demenz", href: "https://gesund.bund.de/pflege-menschen-mit-demenz" },
+    { label: "Bundesgesundheitsministerium: Unterstützung im Alltag", href: "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/weitere-leistungen-und-angebote-zur-unterstuetzung-im-alltag" },
+  ]}
 >
   <p>
     Eine Demenz verändert das Leben – für die Betroffenen und für ihre Familien. Mit Geduld,
@@ -49,10 +53,10 @@ const faqs = [
     Mit einem Pflegegrad stehen verschiedene Hilfen zur Verfügung, die gezielt entlasten:
   </p>
   <ul>
-    <li><strong>Entlastungsbetrag (131 €/Monat):</strong> für Betreuung und Alltagsbegleitung – schon ab Pflegegrad 1.</li>
+    <li><strong>Entlastungsbetrag:</strong> für bestimmte Angebote bei häuslicher Pflege, auch bei Pflegegrad 1.</li>
     <li><strong>Betreuungs- und Entlastungsleistungen:</strong> stundenweise Begleitung, Gesellschaft, Spaziergänge.</li>
     <li><strong>Verhinderungs- und Kurzzeitpflege:</strong> Auszeiten für pflegende Angehörige.</li>
-    <li><strong>Pflegesachleistungen:</strong> für Grund- und Behandlungspflege durch einen Pflegedienst.</li>
+    <li><strong>Ambulante Pflegesachleistungen:</strong> ab Pflegegrad 2 etwa für Körperpflege, pflegerische Betreuung und Hilfe im Haushalt.</li>
   </ul>
 
   <h2>Tipps für pflegende Angehörige</h2>
@@ -64,10 +68,9 @@ const faqs = [
 
   <h2>Wann ist eine betreute Wohngemeinschaft sinnvoll?</h2>
   <p>
-    Schreitet die Demenz fort, kann das Leben allein zu Hause an Grenzen stoßen – etwa bei
-    nächtlicher Unruhe oder Selbstgefährdung. Eine ambulant betreute Wohngemeinschaft bietet dann
-    Geborgenheit in kleiner, familiärer Runde mit Betreuung rund um die Uhr. Wie das bei uns
-    aussieht, lesen Sie auf der Seite zur
+    Wenn die Unterstützung zu Hause nicht mehr ausreicht, ist eine ambulant betreute Wohngemeinschaft
+    eine mögliche Wohnform. Ein Gespräch mit einer Pflegeberatung hilft, den Bedarf und die Wünsche
+    der betroffenen Person einzubeziehen. Informationen zu unserem Angebot finden Sie auf der Seite zur
     <a href="/leistungen/demenz-wohngemeinschaft/">Demenz-Wohngemeinschaft</a>. Ergänzend stellen wir
     unsere <a href="/leistungen/entlastungsleistungen/">Entlastungs- und Betreuungsleistungen</a> vor.
   </p>

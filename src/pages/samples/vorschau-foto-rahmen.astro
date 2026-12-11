@@ -8,7 +8,7 @@ const hero = '/images/hero-care.jpg';
 <BaseLayout title="Vorschau – Hero mit Foto im Rahmen" noindex>
   <div class="bg-accent-600 text-center text-sm font-semibold text-white">
     <div class="container-page py-2">
-      Design-Vorschau · Variante „Foto im Rahmen" · die Live-Seite bleibt unverändert ·
+      Design-Vorschau · Variante „Foto im Rahmen“ ·
       <a href="/samples/vorschau-vollbild/" class="underline underline-offset-2 hover:text-accent-100">zur Vollbild-Variante →</a>
     </div>
   </div>
@@ -29,28 +29,27 @@ const hero = '/images/hero-care.jpg';
           nach Hause kommt.
         </h1>
         <p class="mt-6 max-w-xl text-lg text-ink-soft">
-          Damit das Leben in den eigenen vier Wänden gelingt: Unser erfahrenes Team aus examinierten
-          Pflegefachkräften versorgt, pflegt und betreut Sie zuverlässig – mit Herz, Fachkompetenz und auf Augenhöhe.
+          Unser Team unterstützt Menschen in Reinickendorf und Pankow bei der Pflege und Betreuung zu Hause.
         </p>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row">
           <a href={`tel:${company.phoneHref}`} class="btn btn-primary text-lg"><Icon name="phone" class="h-5 w-5" />{company.phone}</a>
-          <a href="/kontakt/" class="btn btn-secondary text-lg">Kostenlose Beratung<Icon name="arrow" class="h-5 w-5" /></a>
+          <a href="/kontakt/" class="btn btn-secondary text-lg">Kontakt<Icon name="arrow" class="h-5 w-5" /></a>
         </div>
         <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-brand-800">
-          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-500" /> Examinierte Fachkräfte</li>
-          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-500" /> Alle Kassen &amp; Pflegegrade</li>
-          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-500" /> Rund um die Uhr</li>
+          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-500" /> Qualifizierte Pflegekräfte</li>
+          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-500" /> Grund- und Behandlungspflege</li>
+          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-500" /> Reinickendorf und Pankow</li>
         </ul>
       </div>
 
       <!-- Foto im Rahmen -->
       <div class="relative">
         <div class="relative overflow-hidden rounded-[2.5rem] bg-white p-2.5 shadow-lift ring-1 ring-sand-200">
-          <img src={hero} alt="Eine Pflegekraft der Sozialstation Mobil hält die Hände einer lächelnden Seniorin in einem hellen Wohnzimmer." class="aspect-[4/3] w-full rounded-[2rem] object-cover" width="2000" height="913" />
+          <img src={hero} alt="Eine Pflegekraft hält die Hände einer lächelnden Seniorin." class="aspect-[4/3] w-full rounded-[2rem] object-cover" width="2000" height="913" />
         </div>
         <div class="absolute -left-3 top-6 hidden rounded-2xl bg-white p-4 shadow-lift ring-1 ring-sand-200 sm:flex sm:items-center sm:gap-3 lg:-left-6">
           <span class="grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600"><Icon name="clock" class="h-6 w-6" /></span>
-          <span><span class="block font-display font-bold text-brand-950">Rund um die Uhr</span><span class="block text-sm text-ink-soft">7 Tage die Woche</span></span>
+          <span><span class="block font-display font-bold text-brand-950">Bürozeiten</span><span class="block text-sm text-ink-soft">Mo–Fr, 08:00–16:30 Uhr</span></span>
         </div>
         <div class="absolute -bottom-4 right-0 hidden rounded-2xl bg-white p-4 shadow-lift ring-1 ring-sand-200 sm:block lg:-right-4">
           <div class="flex items-center gap-3">
@@ -59,7 +58,7 @@ const hero = '/images/hero-care.jpg';
               <span class="grid h-9 w-9 place-items-center rounded-full bg-accent-500 text-xs font-bold text-white ring-2 ring-white">AB</span>
               <span class="grid h-9 w-9 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white ring-2 ring-white">+</span>
             </div>
-            <span><span class="block font-display font-bold text-brand-950">Festes Team</span><span class="block text-sm text-ink-soft">Ihre Bezugspflegekraft</span></span>
+            <span><span class="block font-display font-bold text-brand-950">Qualifizierte Pflegekräfte</span><span class="block text-sm text-ink-soft">Häusliche Pflege</span></span>
           </div>
         </div>
       </div>

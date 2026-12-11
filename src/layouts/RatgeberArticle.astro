@@ -14,8 +14,9 @@ interface Props {
   excerpt: string;
   faqs?: Faq[];
   relatedServices?: string[];
+  sources?: { label: string; href: string }[];
 }
-const { slug, title, description, excerpt, faqs = [], relatedServices = [] } = Astro.props;
+const { slug, title, description, excerpt, faqs = [], relatedServices = [], sources = [] } = Astro.props;
 
 const url = `/ratgeber/${slug}/`;
 const breadcrumbs = [
@@ -38,14 +39,6 @@ const services = relatedServices.map((s) => getService(s)).filter(Boolean);
         <p class="eyebrow"><Icon name="clipboard" class="h-4 w-4" /> Ratgeber</p>
         <h1 class="mt-3 font-display text-4xl font-extrabold leading-tight text-brand-950 md:text-5xl">{title}</h1>
         <p class="mt-5 text-lg text-ink-soft">{excerpt}</p>
-        <p class="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink-soft">
-          <span class="inline-flex items-center gap-2">
-            <Icon name="shield" class="h-4 w-4 text-brand-500" />
-            Fachlich verantwortlich: <strong class="font-semibold text-ink">{company.managingDirector}</strong>, Geschäftsführer
-          </span>
-          <span class="text-sand-400" aria-hidden="true">·</span>
-          <span>Stand: Mai 2026</span>
-        </p>
       </div>
     </div>
   </section>
@@ -56,13 +49,14 @@ const services = relatedServices.map((s) => getService(s)).filter(Boolean);
         <slot />
       </article>
 
-      <!-- Pflichthinweis: keine Rechtsberatung -->
-      <p class="mt-10 rounded-2xl border border-sand-200 bg-sand-100 px-5 py-4 text-sm text-ink-soft">
-        <strong class="text-ink">Hinweis:</strong> Dieser Ratgeber dient der allgemeinen Information und
-        ersetzt keine individuelle Rechts-, Sozial- oder Pflegeberatung. Gesetzliche Leistungen und Beträge
-        (Stand 2025) werden regelmäßig angepasst – die für Sie gültigen Werte erfahren Sie bei Ihrer
-        Pflege- bzw. Krankenkasse oder in einem persönlichen Gespräch mit uns.
-      </p>
+      {sources.length > 0 && (
+        <section class="prose-care mt-10 rounded-2xl border border-sand-200 bg-sand-100 px-5 py-4 text-sm">
+          <h2 class="font-display font-bold text-brand-950">Weiterführende Informationen</h2>
+          <ul>
+            {sources.map((source) => <li><a href={source.href}>{source.label}</a></li>)}
+          </ul>
+        </section>
+      )}
 
       {faqs.length > 0 && (
         <section class="mt-12">
@@ -99,8 +93,8 @@ const services = relatedServices.map((s) => getService(s)).filter(Boolean);
         <Icon name="heart-hands" class="h-10 w-10 text-accent-300" />
         <h2 class="mt-4 font-display text-xl font-bold">Persönlich beraten lassen</h2>
         <p class="mt-2 text-brand-100">
-          Jede Situation ist anders. In einem kostenlosen Gespräch klären wir Ihre Fragen
-          ganz konkret – unverbindlich und auf Augenhöhe.
+          Wenden Sie sich an unser Büro, wenn Sie mehr über unser Pflegeangebot in
+          Reinickendorf und Pankow erfahren möchten.
         </p>
         <a href="/kontakt/" class="btn btn-primary mt-6 w-full">Beratung anfragen</a>
         <a href={`tel:${company.phoneHref}`} class="mt-4 flex items-center justify-center gap-2 font-display font-bold text-white hover:text-accent-300">
@@ -125,5 +119,5 @@ const services = relatedServices.map((s) => getService(s)).filter(Boolean);
     </aside>
   </div>
 
-  <CtaBand />
+  <CtaBand title="Pflege anfragen" text="Kontaktieren Sie uns zu den Pflegeleistungen der Sozialstation Mobil." />
 </BaseLayout>

@@ -7,6 +7,9 @@ import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import { company, seoDefaults } from '../data/site';
 import { buildGraph, breadcrumbSchema, webPageSchema } from '../lib/schema';
 
+const reviewEnabled = import.meta.env.DEV || process.env.SITE_REVIEW_ENABLED === '1';
+const ReviewComments = reviewEnabled ? (await import('../components/ReviewComments.astro')).default : null;
+
 interface Props {
   title: string;
   description?: string;
@@ -31,7 +34,7 @@ const pageTitle = rawTitle ? title : `${title} | Sozialstation Mobil Berlin`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 
-// WebPage-Knoten (mit dateModified) + ggf. Breadcrumb-Schema ergänzen
+// WebPage-Knoten und ggf. Breadcrumb-Schema ergänzen.
 const extraSchema = [
   webPageSchema({ url: canonical, name: pageTitle, description }),
   ...schema,
@@ -66,9 +69,6 @@ const jsonLd = buildGraph(extraSchema);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <!-- Einsprachige Website (Deutsch) – selbstreferenzierendes hreflang + x-default -->
-    <link rel="alternate" hreflang="de" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
 
     <meta name="theme-color" content={seoDefaults.themeColor} />
@@ -78,8 +78,6 @@ const jsonLd = buildGraph(extraSchema);
     <!-- Lokale Geo-Signale -->
     <meta name="geo.region" content="DE-BE" />
     <meta name="geo.placename" content="Berlin-Reinickendorf" />
-    <meta name="geo.position" content={`${company.geo.lat};${company.geo.lng}`} />
-    <meta name="ICBM" content={`${company.geo.lat}, ${company.geo.lng}`} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -123,5 +121,6 @@ const jsonLd = buildGraph(extraSchema);
     <Footer />
     <ChatBot />
     <ThemeSwitcher />
+    {ReviewComments && <ReviewComments />}
   </body>
 </html>

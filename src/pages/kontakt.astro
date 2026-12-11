@@ -15,8 +15,8 @@ const mapsQuery = encodeURIComponent(
 const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
 ---
 <BaseLayout
-  title="Kontakt – Jetzt kostenlos beraten lassen"
-  description={`Kontaktieren Sie die Sozialstation Mobil in Berlin-Reinickendorf: ☎ ${company.phone}, ${company.email} oder ${company.address.street}, ${company.address.postalCode} ${company.address.city}. Kostenlose, unverbindliche Pflegeberatung.`}
+  title="Kontakt und Bürozeiten"
+  description={`Kontakt zur Sozialstation Mobil in Berlin-Reinickendorf: ${company.phone}, ${company.email}, ${company.address.street}, ${company.address.postalCode} ${company.address.city}. Büro: Mo–Fr 8:00–16:30 Uhr.`}
   breadcrumbs={breadcrumbs}
 >
   <section class="bg-gradient-to-b from-brand-50 to-sand-50">
@@ -28,8 +28,8 @@ const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}
           Wir sind für Sie da
         </h1>
         <p class="mt-5 text-lg text-ink-soft">
-          Ob Erstberatung, Pflegegrad-Fragen oder kurzfristiger Versorgungsbedarf – rufen Sie
-          uns an oder schreiben Sie uns. Wir hören zu und finden gemeinsam eine Lösung.
+          Haben Sie Fragen zur häuslichen Pflege oder zu unseren Leistungen? Rufen Sie uns während
+          der Bürozeiten an oder schreiben Sie uns eine E-Mail.
         </p>
       </div>
     </div>
@@ -69,16 +69,16 @@ const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}
           <span>
             <span class="block text-sm font-semibold uppercase tracking-wide text-ink-soft">Erreichbarkeit</span>
             <span class="block font-semibold text-brand-950">Büro: Mo–Fr 8:00–16:30 Uhr</span>
-            <span class="block text-accent-600">Pflege: rund um die Uhr, 7 Tage die Woche</span>
+            <span class="block text-ink-soft">Fax: {company.fax}</span>
           </span>
         </div>
 
-        <!-- Direkt schreiben (Messenger-Dienste) -->
+        <!-- Offizielle Profile -->
         <div class="card p-6">
-          <span class="block text-sm font-semibold uppercase tracking-wide text-ink-soft">Lieber direkt schreiben?</span>
+          <span class="block text-sm font-semibold uppercase tracking-wide text-ink-soft">Sozialstation Mobil in sozialen Medien</span>
           <div class="mt-3 flex flex-wrap gap-3">
-            <a href={company.social.messenger} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-[#0084FF] px-4 py-2.5 font-display font-semibold text-white transition-transform hover:-translate-y-0.5">
-              <Icon name="messenger" class="h-5 w-5" /> Messenger
+            <a href={company.social.facebook} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-[#0866ff] px-4 py-2.5 font-display font-semibold text-white transition-transform hover:-translate-y-0.5">
+              <Icon name="facebook" class="h-5 w-5" /> Facebook
             </a>
             <a href={company.social.instagram} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] px-4 py-2.5 font-display font-semibold text-white transition-transform hover:-translate-y-0.5">
               <Icon name="instagram" class="h-5 w-5" /> Instagram
@@ -104,93 +104,133 @@ const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}
       </div>
 
       <!-- Formular -->
-      <div class="card p-7 md:p-9">
+      <div id="anfrage" class="card scroll-mt-28 p-7 md:p-9">
         <h2 class="font-display text-2xl font-extrabold text-brand-950">Schreiben Sie uns</h2>
-        <p class="mt-2 text-ink-soft">Wir melden uns in der Regel innerhalb eines Werktags bei Ihnen.</p>
+        <p class="mt-2 text-ink-soft">Senden Sie uns Ihre Anfrage über dieses Formular. Bitte geben Sie keine Gesundheitsdaten ein.</p>
+        <p id="anfrage-gespeichert" class="mt-4 hidden scroll-mt-28 rounded-2xl bg-brand-50 p-4 font-semibold text-brand-800 target:block" role="status">Vielen Dank. Ihre Anfrage ist bei uns eingegangen.</p>
+        <p id="anfrage-fehler" class="mt-4 hidden scroll-mt-28 rounded-2xl bg-brand-50 p-4 font-semibold text-brand-800 target:block" role="status">Ihre Anfrage konnte nicht bestätigt werden. Bitte versuchen Sie es erneut.</p>
 
-        <form id="kontakt-form" class="mt-7 space-y-5" action="#" method="post" novalidate>
-          <!-- Honeypot gegen Spam -->
-          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <form id="kontakt-form" class="mt-7 space-y-5" action="/api/anfragen/" method="post">
+          <fieldset id="kontakt-fields" class="min-w-0 space-y-5">
+            <!-- Honeypot gegen Spam -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
-          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="name" class="mb-1.5 block font-semibold text-ink">Ihr Name <span class="text-accent-600">*</span></label>
+                <input id="name" name="name" type="text" required maxlength="120" autocomplete="name"
+                  class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white" />
+              </div>
+              <div>
+                <label for="telefon" class="mb-1.5 block font-semibold text-ink">Telefon</label>
+                <input id="telefon" name="phone" type="tel" maxlength="60" autocomplete="tel"
+                  class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white" />
+              </div>
+            </div>
+
             <div>
-              <label for="name" class="mb-1.5 block font-semibold text-ink">Ihr Name <span class="text-accent-600">*</span></label>
-              <input id="name" name="name" type="text" required autocomplete="name"
+              <label for="email" class="mb-1.5 block font-semibold text-ink">E-Mail <span class="text-accent-600">*</span></label>
+              <input id="email" name="email" type="email" required maxlength="254" autocomplete="email"
                 class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white" />
             </div>
+
             <div>
-              <label for="telefon" class="mb-1.5 block font-semibold text-ink">Telefon</label>
-              <input id="telefon" name="telefon" type="tel" autocomplete="tel"
-                class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white" />
+              <label for="anliegen" class="mb-1.5 block font-semibold text-ink">Ihr Anliegen</label>
+              <select id="anliegen" name="topic" required
+                class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white">
+                <option>Pflege für Angehörige</option>
+                <option>Pflege für mich selbst</option>
+                <option>Fragen zu Kosten und Pflegegrad</option>
+                <option>Bewerbung oder Fragen zur Arbeit bei uns</option>
+                <option>Sonstiges</option>
+              </select>
             </div>
-          </div>
 
-          <div>
-            <label for="email" class="mb-1.5 block font-semibold text-ink">E-Mail <span class="text-accent-600">*</span></label>
-            <input id="email" name="email" type="email" required autocomplete="email"
-              class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white" />
-          </div>
+            <div>
+              <label for="nachricht" class="mb-1.5 block font-semibold text-ink">Ihre Nachricht <span class="text-accent-600">*</span></label>
+              <textarea id="nachricht" name="message" rows="5" required maxlength="5000"
+                class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white"></textarea>
+            </div>
 
-          <div>
-            <label for="anliegen" class="mb-1.5 block font-semibold text-ink">Ihr Anliegen</label>
-            <select id="anliegen" name="anliegen"
-              class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white">
-              <option>Pflege für Angehörige</option>
-              <option>Pflege für mich selbst</option>
-              <option>Beratung zu Kosten &amp; Pflegegrad</option>
-              <option>Bewerbung / Karriere</option>
-              <option>Sonstiges</option>
-            </select>
-          </div>
+            <label class="flex items-start gap-3 text-sm text-ink-soft">
+              <input type="checkbox" name="privacyAcknowledged" value="true" required class="mt-1 h-5 w-5 shrink-0 rounded border-2 border-sand-300 text-brand-600 focus:ring-brand-400" />
+              <span>Ich habe die <a href="/datenschutz/" class="font-semibold text-brand-700 underline hover:text-accent-600">Datenschutzerklärung</a> zur Kenntnis genommen. <span class="text-accent-600">*</span></span>
+            </label>
 
-          <div>
-            <label for="nachricht" class="mb-1.5 block font-semibold text-ink">Ihre Nachricht <span class="text-accent-600">*</span></label>
-            <textarea id="nachricht" name="nachricht" rows="5" required
-              class="w-full rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-400 focus:bg-white"></textarea>
-          </div>
-
-          <label class="flex items-start gap-3 text-sm text-ink-soft">
-            <input type="checkbox" name="datenschutz" required class="mt-1 h-5 w-5 shrink-0 rounded border-2 border-sand-300 text-brand-600 focus:ring-brand-400" />
-            <span>Ich habe die <a href="/datenschutz/" class="font-semibold text-brand-700 underline hover:text-accent-600">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage einverstanden. <span class="text-accent-600">*</span></span>
-          </label>
-
-          <button type="submit" class="btn btn-primary w-full text-lg">
-            Nachricht senden
-            <Icon name="arrow" class="h-5 w-5" />
-          </button>
-          <p id="form-status" class="hidden rounded-2xl bg-brand-50 px-4 py-3 text-center font-semibold text-brand-800" role="status"></p>
+            <button type="submit" class="btn btn-primary w-full text-lg disabled:opacity-60">
+              Anfrage senden
+              <Icon name="arrow" class="h-5 w-5" />
+            </button>
+          </fieldset>
+          <p id="form-status" class="rounded-2xl bg-brand-50 px-4 py-3 text-center font-semibold text-brand-800" role="status" hidden></p>
           <p class="text-center text-sm text-ink-soft">Lieber telefonisch? Rufen Sie uns an: <a href={`tel:${company.phoneHref}`} class="font-semibold text-brand-700 hover:text-accent-600">{company.phone}</a></p>
         </form>
+        {import.meta.env.DEV && (
+          <a href="/admin/" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-accent-600">
+            Lokale Anfragenverwaltung <Icon name="arrow" class="h-4 w-4" />
+          </a>
+        )}
       </div>
     </div>
   </section>
 </BaseLayout>
 
-<script define:vars={{ email: company.email }}>
-  // Progressive Enhancement: ohne Server-Backend wird die Anfrage als
-  // vorausgefüllte E-Mail geöffnet. Für serverseitigen Versand das
-  // form[action] auf einen Formular-Dienst (z. B. Formspree) umstellen.
-  const form = document.getElementById('kontakt-form');
+<script>
+  const form = document.querySelector<HTMLFormElement>('#kontakt-form');
   const status = document.getElementById('form-status');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (form.website?.value) return; // Honeypot
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    const data = new FormData(form);
-    const betreff = `Anfrage Website: ${data.get('anliegen') || 'Kontakt'}`;
-    const body =
-      `Name: ${data.get('name')}\n` +
-      `Telefon: ${data.get('telefon') || '-'}\n` +
-      `E-Mail: ${data.get('email')}\n` +
-      `Anliegen: ${data.get('anliegen')}\n\n` +
-      `${data.get('nachricht')}`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(body)}`;
-    if (status) {
-      status.textContent = 'Vielen Dank! Ihr E-Mail-Programm öffnet sich, um die Anfrage zu senden.';
-      status.classList.remove('hidden');
-    }
-  });
+  const fields = document.querySelector<HTMLFieldSetElement>('#kontakt-fields');
+  const confirmation = 'Vielen Dank. Ihre Anfrage ist bei uns eingegangen.';
+  const retryMessage = 'Ihre Anfrage konnte nicht bestätigt werden. Bitte versuchen Sie es erneut.';
+
+  if (form && status && fields) {
+    const showStatus = (message: string) => {
+      status.textContent = message;
+      status.hidden = false;
+    };
+    let attempt: { data: string; id: string } | undefined;
+    form.addEventListener('submit', async (event) => {
+      if (!window.crypto?.randomUUID) return;
+      event.preventDefault();
+      if (fields.disabled) return;
+
+      const data = new FormData(form);
+      const payload = {
+        name: String(data.get('name') ?? '').trim(),
+        email: String(data.get('email') ?? '').trim(),
+        phone: String(data.get('phone') ?? '').trim(),
+        topic: String(data.get('topic') ?? '').trim(),
+        message: String(data.get('message') ?? '').trim(),
+        privacyAcknowledged: data.has('privacyAcknowledged'),
+        website: String(data.get('website') ?? ''),
+      };
+      const serialized = JSON.stringify(payload);
+      // A retry with the same inputs reuses the previous submission ID.
+      if (attempt?.data !== serialized) attempt = { data: serialized, id: crypto.randomUUID() };
+
+      fields.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      showStatus('Anfrage wird gesendet …');
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ ...payload, requestId: attempt.id }),
+        });
+        const result = await response.json();
+        if (!response.ok || typeof result.id !== 'string') {
+          showStatus(typeof result.error === 'string' ? result.error : retryMessage);
+          return;
+        }
+        form.reset();
+        attempt = undefined;
+        showStatus(confirmation);
+      } catch {
+        showStatus(retryMessage);
+      } finally {
+        fields.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
 </script>

@@ -9,19 +9,19 @@ const breadcrumbs = [
   { name: 'Team', href: '/team/' },
 ];
 
-// Rollen-basierte Darstellung. Echte Namen & Fotos vor Live-Gang ergänzen.
+// Die Karten geben einen Überblick über die öffentlich genannten Tätigkeitsbereiche.
 const roles = [
-  { icon: 'clipboard', title: 'Pflegedienstleitung', text: 'Koordiniert Ihre Versorgung, plant die Einsätze und ist Ihre zentrale Ansprechperson.', color: 'brand' },
-  { icon: 'stethoscope', title: 'Examinierte Pflegefachkräfte', text: 'Übernehmen Grund- und Behandlungspflege auf ärztliche Verordnung – fachkundig und einfühlsam.', color: 'accent' },
-  { icon: 'bandage', title: 'Wundexpert:innen', text: 'Speziell weitergebildet für die moderne, phasengerechte Versorgung chronischer Wunden.', color: 'brand' },
-  { icon: 'droplet', title: 'Diabetes-Fachkräfte', text: 'Unterstützen sicher bei Insulingabe, Blutzuckereinstellung und der Vorbeugung von Folgen.', color: 'accent' },
-  { icon: 'companion', title: 'Betreuungs- & Alltagskräfte', text: 'Schenken Zeit, Gesellschaft und Begleitung – und entlasten pflegende Angehörige.', color: 'brand' },
-  { icon: 'phone', title: 'Verwaltung & Koordination', text: 'Kümmert sich um Termine, Abrechnung mit den Kassen und Ihre Fragen rund um die Organisation.', color: 'accent' },
+  { icon: 'clipboard', title: 'Einsatzplanung', text: 'Unser Büro koordiniert die Pflegeeinsätze.', color: 'brand' },
+  { icon: 'stethoscope', title: 'Häusliche Pflege', text: 'Die Pflegekräfte unterstützen bei der Körperpflege und übernehmen ärztlich verordnete Behandlungspflege.', color: 'accent' },
+  { icon: 'bandage', title: 'Wundversorgung', text: 'Das Angebot umfasst zum Beispiel Verbandswechsel und Pflege bei chronischen Wunden.', color: 'brand' },
+  { icon: 'droplet', title: 'Diabetologische Fachpflege', text: 'Die Diabetes-Fachpflege umfasst unter anderem Blutzuckermessung und Insulingabe.', color: 'accent' },
+  { icon: 'companion', title: 'Alltagsbegleitung', text: 'Wir bieten Betreuung zu Hause und begleiten bei Bedarf zum Einkauf oder zu Terminen.', color: 'brand' },
+  { icon: 'phone', title: 'Kontakt im Büro', text: 'Sie erreichen uns telefonisch von Montag bis Freitag zwischen 8:00 und 16:30 Uhr.', color: 'accent' },
 ];
 ---
 <BaseLayout
-  title="Unser Team – Pflege mit vertrauten Gesichtern"
-  description="Das Team der Sozialstation Mobil: examinierte Pflegefachkräfte, Wundexpert:innen, Betreuungskräfte und ein erfahrenes Koordinationsteam für Ihre Versorgung in Berlin-Reinickendorf."
+  title="Unser Team für ambulante Pflege in Berlin"
+  description="Lernen Sie das Team der Sozialstation Mobil und seine Aufgaben kennen: häusliche Pflege, Wundversorgung, Diabetes-Fachpflege, Alltagsbegleitung und Einsatzplanung."
   breadcrumbs={breadcrumbs}
 >
   <section class="bg-gradient-to-b from-brand-50 to-sand-50">
@@ -30,12 +30,12 @@ const roles = [
       <div class="mt-8 max-w-3xl">
         <p class="eyebrow">Unser Team</p>
         <h1 class="mt-3 font-display text-4xl font-extrabold leading-tight text-brand-950 md:text-5xl">
-          Menschen, die für Menschen da sind
+          Das Team der Sozialstation Mobil
         </h1>
         <p class="mt-5 text-lg text-ink-soft">
-          Hinter jeder guten Pflege stehen Menschen mit Herz und Können. Unser Team aus
-          examinierten Fach- und engagierten Betreuungskräften sorgt dafür, dass Sie sich
-          rundum gut aufgehoben fühlen – mit festen Bezugspersonen, die Sie kennen.
+          Unsere Pflegekräfte unterstützen Menschen in Reinickendorf und Pankow zu Hause.
+          Das Büro in Berlin-Reinickendorf ist Ihre Anlaufstelle für Fragen und zur Abstimmung
+          von Pflegeeinsätzen.
         </p>
       </div>
     </div>
@@ -60,24 +60,23 @@ const roles = [
     </div>
   </section>
 
-  <!-- Einblicke / Team-Galerie (Platzhalter – echte Fotos werden eingefügt) -->
+  <!-- Team-Galerie -->
   <section class="bg-sand-50">
     <div class="container-page py-16 md:py-20">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow justify-center"><Icon name="users" class="h-4 w-4" /> Einblicke</p>
-        <h2 class="mt-3 font-display text-3xl font-extrabold text-brand-950 md:text-4xl">Unser Team in Aktion</h2>
-        <p class="mt-4 text-lg text-ink-soft">Echte Menschen, echte Momente – aus unserem Alltag in Reinickendorf.</p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold text-brand-950 md:text-4xl">Einblicke in den Arbeitsalltag</h2>
       </div>
       <div class="mx-auto mt-12 grid max-w-5xl items-start gap-4 sm:grid-cols-2">
         <figure class="overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-sand-200">
-          <img src="/images/team/team-ausflug.jpg" alt="Das Team der Sozialstation Mobil bei einem gemeinsamen Essen im Freien" width="960" height="1069" loading="lazy" class="block w-full" />
+          <img src="/images/team/team-ausflug.jpg" alt="Menschen sitzen im Freien an einem gedeckten Tisch" width="960" height="1069" loading="lazy" class="block w-full" />
         </figure>
         <div class="grid gap-4">
           <figure class="overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-sand-200">
-            <img src="/images/team/team-gruppe.jpg" alt="Mitarbeiterinnen der Sozialstation Mobil beim Aufbau der neuen Räume" width="1280" height="888" loading="lazy" class="block w-full" />
+            <img src="/images/team/team-gruppe.jpg" alt="Eine Gruppe von Menschen in einem hellen Raum" width="1280" height="888" loading="lazy" class="block w-full" />
           </figure>
           <figure class="overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-sand-200">
-            <img src="/images/team/team-buero.jpg" alt="Das Büroteam der Sozialstation Mobil bei der Einsatzplanung" width="980" height="736" loading="lazy" class="block w-full" />
+            <img src="/images/team/team-buero.jpg" alt="Eine Gruppe von Menschen in einem Büro, zwei davon am Schreibtisch" width="980" height="736" loading="lazy" class="block w-full" />
           </figure>
         </div>
       </div>
@@ -90,24 +89,22 @@ const roles = [
         <div>
           <p class="eyebrow">Was uns verbindet</p>
           <h2 class="mt-3 font-display text-3xl font-extrabold text-brand-950 md:text-4xl">
-            Ein Team, das zusammenhält
+            Zusammenarbeit und Weiterbildung
           </h2>
           <p class="mt-5 text-lg text-ink-soft">
-            Für unser Team sind wir da: Wir nehmen uns Zeit – füreinander und für Sie. Regelmäßige
-            Übergaben, kurze Wege und ein wertschätzendes Miteinander sorgen dafür, dass Pflege bei
-            uns nicht zur Fließbandarbeit wird. Fortbildungen und gemeinsame Feiern gehören
-            selbstverständlich dazu. Das spüren auch die Menschen, die wir versorgen.
+            Zum Arbeitsalltag gehören die gemeinsame Abstimmung der Pflegeeinsätze und fachliche
+            Weiterbildung. Außerhalb des Arbeitsalltags trifft sich das Team auch in geselliger Runde.
           </p>
         </div>
         <div class="rounded-[2.5rem] bg-brand-50 p-8 ring-1 ring-brand-100 md:p-10">
           <Icon name="users" class="h-10 w-10 text-brand-600" />
-          <h3 class="mt-4 font-display text-xl font-bold text-brand-950">Werden Sie Teil des Teams</h3>
+          <h3 class="mt-4 font-display text-xl font-bold text-brand-950">Fragen zur Bewerbung</h3>
           <p class="mt-2 text-ink-soft">
-            Wir suchen Verstärkung, die unsere Haltung teilt: Pflege mit Herz und Verstand.
-            Faire Bedingungen, feste Touren im Kiez und ein Team, das sich gegenseitig stützt.
+            Sie interessieren sich für die Arbeit in der ambulanten Pflege? Auf unserer Karriereseite
+            erfahren Sie, wie Sie uns erreichen.
           </p>
           <a href="/karriere/" class="btn btn-ghost mt-6">
-            Offene Stellen ansehen
+            Zur Karriereseite
             <Icon name="arrow" class="h-5 w-5" />
           </a>
         </div>
@@ -117,6 +114,6 @@ const roles = [
 
   <CtaBand
     title="Lernen Sie uns persönlich kennen"
-    text="Am besten lässt sich Vertrauen im Gespräch aufbauen. Vereinbaren Sie ein kostenloses Kennenlernen – wir freuen uns auf Sie."
+    text="Rufen Sie uns an oder schreiben Sie uns, wenn Sie unser Pflegeangebot kennenlernen möchten."
   />
 </BaseLayout>

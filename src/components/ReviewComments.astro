@@ -1,0 +1,813 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div id="review-comments" class="fixed bottom-[4.85rem] right-4 z-[79] text-sm">
+  <button
+    id="review-launcher"
+    type="button"
+    class="flex min-h-11 items-center gap-2 rounded-full bg-brand-950 px-4 py-2.5 font-semibold text-white shadow-lift ring-1 ring-white/15 hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400"
+    aria-expanded="false"
+    aria-controls="review-panel"
+    aria-keyshortcuts="Alt+Shift+C"
+  >
+    <Icon name="chat" class="h-4 w-4 text-accent-300" />
+    Kommentare
+    <span id="review-mode-label" class="text-accent-200">An</span>
+  </button>
+
+  <section
+    id="review-panel"
+    class="absolute right-0 bottom-full mb-2 max-h-[min(28rem,calc(100dvh-10rem))] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-xl bg-sand-50 text-ink shadow-2xl ring-1 ring-sand-300"
+    role="dialog"
+    aria-labelledby="review-panel-title"
+    hidden
+  >
+    <div class="flex items-center justify-between gap-2 border-b border-sand-200 bg-white px-3 py-1">
+      <h2 id="review-panel-title" class="font-display text-sm font-bold text-brand-950">Kommentare</h2>
+      <button id="review-close" type="button" class="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-brand-800 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-700" aria-label="Kommentare schließen">
+        <Icon name="close" class="size-4" />
+      </button>
+    </div>
+
+    <div class="space-y-2 p-3">
+      <div id="review-overview" class="space-y-3">
+        <label class="flex min-h-9 cursor-pointer items-center gap-2 font-semibold">
+          <input id="review-mode" type="checkbox" class="size-4 accent-brand-700" checked />
+          Kommentarmodus
+        </label>
+        <div id="review-overview-actions" class="space-y-2">
+          <p class="text-xs text-ink-soft">Klicken Sie auf eine Stelle der Seite oder markieren Sie Text.</p>
+          <button id="review-page-comment" type="button" class="min-h-9 cursor-pointer rounded-full border border-brand-200 bg-white px-3 font-semibold text-brand-800 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-700">Seitenkommentar schreiben</button>
+        </div>
+        <details id="review-comments-history" class="border-t border-sand-300 pt-2">
+          <summary class="flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2 font-semibold text-brand-950 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-700 [&::-webkit-details-marker]:hidden">
+            <span>Bisherige Kommentare <span id="review-list-count" class="ml-1 text-xs text-ink-soft"></span></span>
+            <Icon name="chevron-down" class="size-4" />
+          </summary>
+          <p id="review-list-status" class="mt-2 text-xs text-ink-soft" role="status"></p>
+          <ul id="review-list" class="mt-2 space-y-2"></ul>
+        </details>
+      </div>
+
+      <form id="review-form" class="space-y-2" hidden>
+        <blockquote id="review-draft-quote" class="line-clamp-2 wrap-anywhere border-l-2 border-accent-400 pl-2 text-xs text-ink-soft" hidden></blockquote>
+        <label for="review-body" id="review-body-label" class="sr-only">Seitenkommentar</label>
+        <textarea
+          id="review-body"
+          class="block w-full resize-y rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-base text-ink focus-visible:outline-2 focus-visible:outline-brand-600"
+          rows="2"
+          maxlength="2000"
+          placeholder="Kommentar schreiben …"
+          required
+          aria-describedby="review-data-note"
+        ></textarea>
+        <p id="review-data-note" class="sr-only">Bitte keine Patienten- oder Gesundheitsdaten eingeben.</p>
+        <div class="flex items-center gap-2">
+          <button id="review-remove-anchor" type="button" class="min-h-9 cursor-pointer text-left text-xs font-semibold text-brand-800 underline underline-offset-2" hidden>Markierung entfernen</button>
+          <button id="review-submit" type="submit" class="ml-auto min-h-9 cursor-pointer rounded-full bg-brand-700 px-3.5 font-semibold text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:opacity-60">Speichern</button>
+        </div>
+      </form>
+      <p id="review-save-status" class="text-sm font-semibold text-brand-900" role="status" hidden></p>
+    </div>
+  </section>
+</div>
+
+<button
+  id="review-selection-action"
+  type="button"
+  class="fixed z-[110] min-h-11 max-w-[calc(100vw-1rem)] rounded-full bg-brand-950 px-4 py-2 text-sm font-semibold text-white shadow-lift ring-1 ring-white/30 hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400"
+  aria-controls="review-panel"
+  hidden
+>Textstelle kommentieren</button>
+
+<div id="review-pin-layer" class="pointer-events-none fixed inset-0 z-[75]" role="group" aria-label="Kommentarmarkierungen" hidden>
+  <span id="review-draft-pin" class="review-pin review-pin-draft" aria-hidden="true" hidden>+</span>
+  <section
+    id="review-pin-popover"
+    class="pointer-events-auto absolute z-10 w-72 cursor-auto overflow-y-auto overscroll-contain rounded-xl border border-brand-100 border-t-4 border-t-brand-600 bg-white text-sm text-ink shadow-lift"
+    role="dialog"
+    aria-labelledby="review-pin-popover-title"
+    aria-describedby="review-pin-popover-text"
+    hidden
+  >
+    <div class="sticky top-0 flex items-center justify-between gap-2 border-b border-sand-200 bg-white px-4 py-2">
+      <div>
+        <h2 id="review-pin-popover-title" class="font-display text-sm font-bold text-brand-950">Kommentar</h2>
+        <time id="review-pin-popover-time" class="text-xs text-ink-soft" hidden></time>
+      </div>
+      <button
+        id="review-pin-popover-close"
+        type="button"
+        class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-brand-800 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-700"
+        aria-label="Markierten Kommentar schließen"
+      ><Icon name="close" class="size-5" /></button>
+    </div>
+    <p id="review-pin-popover-text" class="wrap-anywhere whitespace-pre-wrap px-4 py-3 leading-relaxed"></p>
+  </section>
+</div>
+
+<style is:global>
+  #review-comments [hidden], #review-selection-action[hidden], #review-pin-layer[hidden], #review-pin-popover[hidden], .review-pin[hidden] { display: none; }
+  #review-panel[data-composing] { width: min(17rem, calc(100vw - 2rem)); }
+  html.review-mode-on :is(body, body > header, #hauptinhalt, body > footer),
+  html.review-mode-on :is(body > header, #hauptinhalt, body > footer) :is(a, button, input, select, summary, textarea, label, [role='button']) { cursor: crosshair; }
+  html.review-mode-on :is(#hero-background-switch,#hero-flip-toggle) :is(button, label, summary),
+  html.review-mode-on #hero-flip-toggle, .review-pin { cursor: pointer; }
+  .review-pin {
+    position: absolute;
+    display: grid;
+    width: 2.125rem;
+    height: 2.125rem;
+    place-items: center;
+    transform: translate(var(--review-pin-offset-x, -50%), var(--review-pin-offset-y, -100%));
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--color-brand-800);
+    box-shadow: 0 3px 10px rgb(25 11 16 / 32%);
+    color: white;
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: auto;
+  }
+  .review-pin::after {
+    position: absolute;
+    bottom: -.35rem;
+    left: calc(50% - .3rem);
+    border-width: .4rem .3rem 0;
+    border-style: solid;
+    border-color: white transparent transparent;
+    content: '';
+  }
+  .review-pin:is(:hover, :focus-visible), .review-pin[data-active] { background: var(--color-brand-950); outline: 2px solid var(--color-accent-400); outline-offset: 2px; }
+  .review-pin-draft { background: var(--color-accent-600); font-size: 1.25rem; pointer-events: none; }
+  .review-pin[data-near-top] { --review-pin-offset-y: 0; }
+  .review-pin[data-near-top]::after { top: -.35rem; bottom: auto; transform: rotate(180deg); }
+  .review-pin[data-near-left] { --review-pin-offset-x: 0; }
+  .review-pin[data-near-left]::after { left: 0; }
+  .review-pin[data-near-right] { --review-pin-offset-x: -100%; }
+  .review-pin[data-near-right]::after { right: 0; left: auto; }
+  ::highlight(review-anchor) { background-color: #ffe39f; color: #292018; }
+</style>
+
+<script>
+  type TextAnchor = { text: string; start: number; end: number };
+  type Region = 'header' | 'main' | 'footer' | 'body';
+  type PinAnchor = { type: 'pin'; region: Region; path: number[]; x: number; y: number; fallbackX: number; fallbackY: number };
+  type Anchor = TextAnchor | PinAnchor;
+  type Comment = { id: string; page: string; body: string; anchor: Anchor | null; createdAt: string };
+  type TextSelection = { range: Range; anchor: TextAnchor };
+  type PointerGesture = { id: number; x: number; y: number; valid: boolean };
+  type Point = { x: number; y: number };
+
+  const page = window.location.pathname;
+  const url = '/api/review-comments';
+  const main = document.getElementById('hauptinhalt');
+  const launcher = document.querySelector<HTMLButtonElement>('#review-launcher');
+  const mode = document.querySelector<HTMLInputElement>('#review-mode');
+  const modeLabel = document.getElementById('review-mode-label');
+  const panel = document.getElementById('review-panel');
+  const panelTitle = document.getElementById('review-panel-title');
+  const overview = document.getElementById('review-overview');
+  const overviewActions = document.getElementById('review-overview-actions');
+  const pageComment = document.getElementById('review-page-comment');
+  const history = document.querySelector<HTMLDetailsElement>('#review-comments-history');
+  const close = document.getElementById('review-close');
+  const form = document.querySelector<HTMLFormElement>('#review-form');
+  const body = document.querySelector<HTMLTextAreaElement>('#review-body');
+  const bodyLabel = document.getElementById('review-body-label');
+  const submit = document.querySelector<HTMLButtonElement>('#review-submit');
+  const draftQuote = document.getElementById('review-draft-quote');
+  const removeAnchor = document.getElementById('review-remove-anchor');
+  const selectionAction = document.querySelector<HTMLButtonElement>('#review-selection-action');
+  const list = document.getElementById('review-list');
+  const listStatus = document.getElementById('review-list-status');
+  const listCount = document.getElementById('review-list-count');
+  const saveStatus = document.getElementById('review-save-status');
+  const pinLayer = document.getElementById('review-pin-layer');
+  const draftPin = document.getElementById('review-draft-pin');
+  const pinPopover = document.getElementById('review-pin-popover');
+  const pinPopoverTitle = document.getElementById('review-pin-popover-title');
+  const pinPopoverTime = document.querySelector<HTMLTimeElement>('#review-pin-popover-time');
+  const pinPopoverText = document.getElementById('review-pin-popover-text');
+  const pinPopoverClose = document.querySelector<HTMLButtonElement>('#review-pin-popover-close');
+  const dateFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+  const storageKey = 'reviewCommentMode';
+  const ignoreClick = '#review-comments, #review-selection-action, #review-pin-layer, #cb-panel, #cb-launcher, #theme-switch, #hero-background-switch, #hero-flip-toggle';
+  const regions: Record<Region, Element | null> = {
+    header: document.body.querySelector(':scope > header'),
+    main,
+    footer: document.body.querySelector(':scope > footer'),
+    body: document.body,
+  };
+  const isPin = (anchor: Anchor | null | undefined): anchor is PinAnchor => Boolean(anchor && 'type' in anchor && anchor.type === 'pin');
+  const normalize = (amount: number, size: number) => Math.max(0, Math.min(1, amount / Math.max(1, size)));
+  let enabled = true;
+  let attached: Anchor | null = null;
+  let selected: TextSelection | null = null;
+  let comments: Comment[] = [];
+  let loadVersion = 0;
+  let highlightTimer: number | undefined;
+  let sending = false;
+  let activeComment: string | null = null;
+  let pinFrame = 0;
+  let gesture: PointerGesture | null = null;
+  let pendingPin: PinAnchor | null = null;
+  let placementTimer: number | undefined;
+  let linkedCommentId = new URLSearchParams(window.location.search).get('kommentar');
+  const pins = new Map<string, { element: HTMLButtonElement; anchor: PinAnchor; number: number }>();
+
+  if (main && launcher && mode && panel && panelTitle && overview && overviewActions && pageComment && history && form && body && bodyLabel && submit && draftQuote && removeAnchor && selectionAction && list && listStatus && listCount && saveStatus && pinLayer && draftPin && pinPopover && pinPopoverTitle && pinPopoverTime && pinPopoverText && pinPopoverClose) {
+    try { enabled = localStorage.getItem(storageKey) !== 'off'; } catch {}
+
+    const setStatus = (message: string) => {
+      saveStatus.textContent = message;
+      saveStatus.hidden = !message;
+    };
+
+    const resolvePinPoint = (anchor: PinAnchor): Point => {
+      let target = regions[anchor.region];
+      for (const index of anchor.path) target = target?.children.item(index) ?? null;
+      const rect = target?.getBoundingClientRect();
+      if (target && rect?.width && rect.height && getComputedStyle(target).visibility !== 'hidden') {
+        return { x: rect.left + rect.width * anchor.x, y: rect.top + rect.height * anchor.y };
+      }
+      const documentBox = document.documentElement;
+      return {
+        x: documentBox.scrollWidth * anchor.fallbackX - window.scrollX,
+        y: documentBox.scrollHeight * anchor.fallbackY - window.scrollY,
+      };
+    };
+
+    const createPinAnchor = (target: Element, click: Point): PinAnchor => {
+      const region: Region = regions.header?.contains(target) ? 'header'
+        : main.contains(target) ? 'main'
+        : regions.footer?.contains(target) ? 'footer' : 'body';
+      const root = regions[region] ?? document.body;
+      let path: number[] = [];
+      const documentBox = document.documentElement;
+      const rect = target.getBoundingClientRect();
+      while (target !== root && target.parentElement) {
+        const parent = target.parentElement;
+        path.unshift(Array.prototype.indexOf.call(parent.children, target));
+        target = parent;
+      }
+      const useRegion = !rect.width || !rect.height || path.length > 40;
+      const bounds = useRegion ? root.getBoundingClientRect() : rect;
+      if (useRegion) path = [];
+      return {
+        type: 'pin', region, path,
+        x: normalize(click.x - bounds.left, bounds.width),
+        y: normalize(click.y - bounds.top, bounds.height),
+        fallbackX: normalize(click.x + window.scrollX, documentBox.scrollWidth),
+        fallbackY: normalize(click.y + window.scrollY, documentBox.scrollHeight),
+      };
+    };
+
+    const placePin = (element: HTMLElement, anchor: PinAnchor | null) => {
+      const point = anchor && enabled ? resolvePinPoint(anchor) : null;
+      const width = document.documentElement.clientWidth;
+      element.hidden = !point || point.x < 0 || point.y < 0 || point.x > width || point.y > window.innerHeight;
+      if (point && !element.hidden) {
+        element.style.left = `${point.x}px`;
+        element.style.top = `${point.y}px`;
+        element.toggleAttribute('data-near-top', point.y < 34);
+        element.toggleAttribute('data-near-left', point.x < 17);
+        element.toggleAttribute('data-near-right', point.x > width - 17);
+      }
+    };
+
+    const schedulePins = () => {
+      if (pinFrame) return;
+      pinFrame = requestAnimationFrame(() => {
+        pinFrame = 0;
+        for (const pin of pins.values()) placePin(pin.element, pin.anchor);
+        placePin(draftPin, pendingPin ?? (isPin(attached) ? attached : null));
+        placePinPopover();
+      });
+    };
+
+    const clearPendingPin = () => {
+      window.clearTimeout(placementTimer);
+      pendingPin = null;
+      schedulePins();
+    };
+
+    const setAttachment = (anchor: Anchor | null) => {
+      attached = anchor;
+      const pin = isPin(anchor);
+      draftQuote.hidden = !anchor || pin;
+      draftQuote.textContent = anchor && !pin ? anchor.text : '';
+      removeAnchor.hidden = !anchor;
+      bodyLabel.textContent = pin ? 'Kommentar zur Markierung' : anchor ? 'Kommentar zur Textstelle' : 'Seitenkommentar';
+      if (!form.hidden) panelTitle.textContent = bodyLabel.textContent;
+      schedulePins();
+    };
+
+    const setPanelView = (composing: boolean) => {
+      panel.toggleAttribute('data-composing', composing);
+      overview.hidden = composing;
+      form.hidden = !composing;
+      panelTitle.textContent = composing ? bodyLabel.textContent : 'Kommentare';
+      pageComment.textContent = body.value.trim() ? 'Entwurf fortsetzen' : 'Seitenkommentar schreiben';
+      panel.scrollTop = 0;
+    };
+
+    const getSelection = (): TextSelection | null => {
+      const selection = document.getSelection();
+      if (!enabled || !selection || selection.isCollapsed || selection.rangeCount !== 1) return null;
+      const range = selection.getRangeAt(0);
+      if (!main.contains(range.startContainer) || !main.contains(range.endContainer)) return null;
+
+      const rawText = range.toString();
+      const text = rawText.trim();
+      if (!text) return null;
+      const before = document.createRange();
+      before.selectNodeContents(main);
+      before.setEnd(range.startContainer, range.startOffset);
+      const start = before.toString().length + rawText.indexOf(text);
+      return { range: range.cloneRange(), anchor: { text, start, end: start + text.length } };
+    };
+
+    const placeSelectionAction = () => {
+      const rect = selected?.range.getBoundingClientRect();
+      if (!enabled || !rect || !rect.height || rect.bottom < 0 || rect.top > window.innerHeight) {
+        selectionAction.hidden = true;
+        return;
+      }
+      selectionAction.hidden = false;
+      const padding = 8;
+      const width = selectionAction.offsetWidth;
+      const height = selectionAction.offsetHeight;
+      const idealX = rect.left + rect.width / 2 - width / 2;
+      const left = Math.min(Math.max(idealX, padding), window.innerWidth - width - padding);
+      const below = rect.bottom + padding;
+      const top = below + height + padding <= window.innerHeight ? below : Math.max(padding, rect.top - height - padding);
+      selectionAction.style.left = `${left}px`;
+      selectionAction.style.top = `${top}px`;
+    };
+
+    const captureSelection = () => {
+      selected = getSelection();
+      if (selected && pendingPin) clearPendingPin();
+      placeSelectionAction();
+    };
+
+    const findAnchor = (anchor: TextAnchor): Range | null => {
+      const text = main.textContent ?? '';
+      let start = anchor.start;
+      if (text.slice(start, anchor.end) !== anchor.text) {
+        start = text.indexOf(anchor.text);
+        if (start === -1 || text.indexOf(anchor.text, start + 1) !== -1) return null;
+      }
+      const end = start + anchor.text.length;
+      const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      let offset = 0;
+      let started = false;
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const next = offset + (node.textContent?.length ?? 0);
+        if (!started && next > start) {
+          range.setStart(node, start - offset);
+          started = true;
+        }
+        if (started && next >= end) {
+          range.setEnd(node, end - offset);
+          return range;
+        }
+        offset = next;
+      }
+      return null;
+    };
+
+    const closePanel = (restoreFocus = true) => {
+      panel.hidden = true;
+      launcher.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) launcher.focus({ preventScroll: true });
+    };
+
+    const showAnchor = (anchor: TextAnchor, closeReview = true) => {
+      const range = findAnchor(anchor);
+      if (!range || !range.getBoundingClientRect().height) {
+        setStatus('Die markierte Textstelle ist auf dieser Seite nicht mehr eindeutig zu finden.');
+        return;
+      }
+      if (closeReview) closePanel();
+      window.scrollBy({
+        top: range.getBoundingClientRect().top - window.innerHeight * 0.35,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+      if ('highlights' in CSS && typeof Highlight === 'function') {
+        window.clearTimeout(highlightTimer);
+        CSS.highlights.set('review-anchor', new Highlight(range));
+        highlightTimer = window.setTimeout(() => CSS.highlights.delete('review-anchor'), 5000);
+      }
+    };
+
+    const highlightComment = (id: string | null) => {
+      activeComment = id;
+      for (const [pinId, pin] of pins) {
+        const active = pinId === id;
+        pin.element.toggleAttribute('data-active', active);
+        pin.element.setAttribute('aria-expanded', String(active));
+        pin.element.setAttribute('aria-label', `Kommentar an Markierung ${pin.number} ${active ? 'schließen' : 'öffnen'}`);
+      }
+      for (const item of list.children) {
+        if (!(item instanceof HTMLElement)) continue;
+        item.toggleAttribute('data-active', item.dataset.reviewCommentId === id);
+      }
+    };
+
+    const closePinPopover = (restoreFocus = false) => {
+      if (pinPopover.hidden) return;
+      const element = activeComment ? pins.get(activeComment)?.element : null;
+      pinPopover.hidden = true;
+      highlightComment(null);
+      if (restoreFocus && element && !element.hidden) element.focus({ preventScroll: true });
+    };
+
+    const placePinPopover = () => {
+      if (pinPopover.hidden || !activeComment) return;
+      const pin = pins.get(activeComment)?.element;
+      if (!enabled || !pin || pin.hidden) {
+        closePinPopover();
+        return;
+      }
+
+      const viewport = window.visualViewport;
+      const left = viewport?.offsetLeft ?? 0;
+      const top = viewport?.offsetTop ?? 0;
+      const right = left + (viewport?.width ?? document.documentElement.clientWidth);
+      const bottom = top + (viewport?.height ?? window.innerHeight);
+      const gap = 10;
+      const anchor = pin.getBoundingClientRect();
+      if (anchor.right < left || anchor.left > right || anchor.bottom < top || anchor.top > bottom) {
+        closePinPopover();
+        return;
+      }
+
+      const scrollTop = pinPopover.scrollTop;
+      pinPopover.style.maxWidth = `${right - left - 2 * gap}px`;
+      pinPopover.style.maxHeight = `${Math.min(336, bottom - top - 2 * gap)}px`;
+      const width = pinPopover.offsetWidth;
+      const height = pinPopover.offsetHeight;
+      const roomLeft = anchor.left - left - 2 * gap;
+      const roomRight = right - anchor.right - 2 * gap;
+      let x: number;
+      let y: number;
+
+      if (Math.max(roomLeft, roomRight) >= width) {
+        x = roomRight >= width ? anchor.right + gap : anchor.left - width - gap;
+        y = anchor.top + (anchor.height - height) / 2;
+      } else {
+        const roomAbove = anchor.top - top - 2 * gap;
+        const roomBelow = bottom - anchor.bottom - 2 * gap;
+        const below = roomBelow >= height || roomBelow >= roomAbove;
+        const room = below ? roomBelow : roomAbove;
+        if (room >= 110) pinPopover.style.maxHeight = `${Math.min(height, room)}px`;
+        x = anchor.left + (anchor.width - width) / 2;
+        y = below ? anchor.bottom + gap : anchor.top - pinPopover.offsetHeight - gap;
+      }
+
+      pinPopover.style.left = `${Math.max(left + gap, Math.min(x, right - width - gap))}px`;
+      pinPopover.style.top = `${Math.max(top + gap, Math.min(y, bottom - pinPopover.offsetHeight - gap))}px`;
+      pinPopover.scrollTop = scrollTop;
+    };
+
+    const openPinPopover = (id: string) => {
+      const pin = pins.get(id);
+      const comment = comments.find((item) => item.id === id);
+      if (!enabled || !pin || pin.element.hidden || !comment) return;
+
+      closePanel(false);
+      if (document.getElementById('cb-launcher')?.getAttribute('aria-expanded') === 'true') document.getElementById('cb-close')?.click();
+      pinPopoverTitle.textContent = `Markierung ${pin.number}`;
+      pinPopoverText.textContent = comment.body;
+      const date = new Date(comment.createdAt);
+      pinPopoverTime.hidden = Number.isNaN(date.getTime());
+      if (!pinPopoverTime.hidden) {
+        pinPopoverTime.dateTime = comment.createdAt;
+        pinPopoverTime.textContent = dateFormat.format(date);
+      }
+      pinPopover.hidden = false;
+      pinPopover.scrollTop = 0;
+      highlightComment(id);
+      placePinPopover();
+      if (!pinPopover.hidden) pinPopoverClose.focus({ preventScroll: true });
+    };
+
+    const scrollToPin = (anchor: PinAnchor, id: string) => {
+      const point = resolvePinPoint(anchor);
+      closePanel();
+      window.scrollBy({ top: point.y - window.innerHeight * 0.4, behavior: 'instant' });
+      schedulePins();
+      requestAnimationFrame(() => openPinPopover(id));
+    };
+
+    const renderComments = () => {
+      list.replaceChildren();
+      listStatus.textContent = comments.length ? '' : 'Auf dieser Seite gibt es noch keine Kommentare.';
+      listCount.textContent = comments.length ? String(comments.length) : '';
+      const pointComments = [...comments].reverse().filter((comment) => isPin(comment.anchor));
+      const numbers = new Map(pointComments.map((comment, index) => [comment.id, index + 1]));
+      for (const [id, pin] of pins) {
+        if (numbers.has(id)) continue;
+        pin.element.remove();
+        pins.delete(id);
+      }
+      for (const comment of comments) {
+        const item = document.createElement('li');
+        item.className = 'space-y-2 rounded-xl border border-sand-200 bg-white p-3 data-active:border-brand-500 data-active:ring-2 data-active:ring-brand-200';
+        item.tabIndex = -1;
+        item.dataset.reviewCommentId = comment.id;
+        item.toggleAttribute('data-active', comment.id === activeComment);
+        const time = document.createElement('time');
+        time.className = 'block text-xs text-ink-soft';
+        const date = new Date(comment.createdAt);
+        if (!Number.isNaN(date.getTime())) {
+          time.dateTime = comment.createdAt;
+          time.textContent = dateFormat.format(date);
+          item.append(time);
+        }
+        if (comment.anchor) {
+          const anchor = comment.anchor;
+          const quote = document.createElement('button');
+          quote.type = 'button';
+          quote.className = 'block w-full rounded-lg border-l-4 border-accent-400 bg-brand-50 px-3 py-2 text-left wrap-anywhere whitespace-pre-wrap text-brand-900 hover:bg-brand-100 focus-visible:outline-2 focus-visible:outline-brand-700';
+          if (isPin(anchor)) {
+            const number = numbers.get(comment.id) ?? 0;
+            quote.textContent = `Markierung ${number}`;
+            quote.title = 'Zur Markierung auf der Seite';
+            quote.addEventListener('click', () => scrollToPin(anchor, comment.id));
+            let pin = pins.get(comment.id);
+            if (!pin) {
+              const element = document.createElement('button');
+              element.type = 'button';
+              element.className = 'review-pin';
+              element.hidden = true;
+              element.dataset.reviewPin = comment.id;
+              element.setAttribute('aria-controls', 'review-pin-popover');
+              element.setAttribute('aria-haspopup', 'dialog');
+              element.addEventListener('click', () => {
+                if (activeComment === comment.id) closePinPopover(true);
+                else openPinPopover(comment.id);
+              });
+              pinLayer.append(element);
+              pin = { element, anchor, number };
+              pins.set(comment.id, pin);
+            }
+            pin.anchor = anchor;
+            pin.number = number;
+            pin.element.textContent = `${number}`;
+            pin.element.title = `Markierung ${number}`;
+          } else {
+            quote.textContent = `„${anchor.text}“`;
+            quote.title = 'Zur markierten Textstelle';
+            quote.addEventListener('click', () => showAnchor(anchor));
+          }
+          item.append(quote);
+        }
+        const message = document.createElement('p');
+        message.className = 'wrap-anywhere whitespace-pre-wrap text-ink';
+        message.textContent = comment.body;
+        item.append(message);
+        list.append(item);
+      }
+      highlightComment(activeComment);
+      schedulePins();
+    };
+
+    const loadComments = async () => {
+      const version = ++loadVersion;
+      if (!comments.length) listStatus.textContent = 'Kommentare werden geladen …';
+      try {
+        const response = await fetch(`${url}?${new URLSearchParams({ page })}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error();
+        const data = await response.json() as { comments: Comment[] };
+        if (version !== loadVersion) return;
+        comments = [...data.comments].reverse();
+        renderComments();
+        if (linkedCommentId) {
+          const linkedComment = comments.find((comment) => comment.id === linkedCommentId);
+          linkedCommentId = null;
+          if (linkedComment) openLinkedComment(linkedComment);
+        }
+      } catch {
+        if (version === loadVersion) listStatus.textContent = 'Kommentare konnten nicht geladen werden.';
+      }
+    };
+
+    const openPanel = (anchor?: Anchor | null, refresh = true) => {
+      closePinPopover();
+      const wasClosed = panel.hidden;
+      panel.hidden = false;
+      launcher.setAttribute('aria-expanded', 'true');
+      const chatLauncher = document.getElementById('cb-launcher');
+      if (chatLauncher?.getAttribute('aria-expanded') === 'true') document.getElementById('cb-close')?.click();
+      setStatus('');
+      const composing = enabled && anchor !== undefined;
+      setPanelView(composing);
+      if (composing) {
+        if (anchor && !isPin(anchor) && anchor.text.length > 500) {
+          setStatus('Bitte markieren Sie höchstens 500 Zeichen.');
+        } else {
+          setAttachment(anchor ?? null);
+          if (anchor) document.getSelection()?.removeAllRanges();
+        }
+        body.focus({ preventScroll: true });
+      } else {
+        if (wasClosed && refresh) void loadComments();
+        mode.focus({ preventScroll: true });
+      }
+    };
+
+    const openLinkedComment = (comment: Comment) => {
+      const anchor = comment.anchor;
+      if (enabled && isPin(anchor)) {
+        scrollToPin(anchor, comment.id);
+        return;
+      }
+      openPanel(undefined, false);
+      history.open = true;
+      if (enabled && anchor && !isPin(anchor)) showAnchor(anchor, false);
+      const item = [...list.children].find((element) => element instanceof HTMLElement && element.dataset.reviewCommentId === comment.id);
+      if (!(item instanceof HTMLElement)) return;
+      item.setAttribute('data-active', '');
+      item.scrollIntoView({ block: 'nearest' });
+      item.focus({ preventScroll: true });
+    };
+
+    const syncMode = () => {
+      mode.checked = enabled;
+      document.documentElement.classList.toggle('review-mode-on', enabled);
+      pinLayer.hidden = !enabled;
+      if (modeLabel) modeLabel.textContent = enabled ? 'An' : 'Aus';
+      overviewActions.hidden = !enabled;
+      if (!enabled) {
+        setPanelView(false);
+        closePinPopover();
+        selected = null;
+        selectionAction.hidden = true;
+        clearPendingPin();
+      } else {
+        captureSelection();
+        schedulePins();
+      }
+    };
+
+    const targetForPins = (target: EventTarget | null): target is Element => target instanceof Element && !target.closest(ignoreClick);
+
+    document.addEventListener('pointerdown', (event) => {
+      gesture = null;
+      if (!enabled || !event.isPrimary || event.button !== 0 || !targetForPins(event.target)) return;
+      const selection = document.getSelection();
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, valid: !selection || selection.isCollapsed };
+    }, { capture: true, passive: true });
+
+    document.addEventListener('pointermove', (event) => {
+      if (gesture?.id === event.pointerId && Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 9) {
+        gesture.valid = false;
+      }
+    }, { capture: true, passive: true });
+
+    document.addEventListener('pointercancel', () => { gesture = null; }, { capture: true, passive: true });
+    document.addEventListener('dblclick', clearPendingPin, { capture: true });
+    window.addEventListener('click', (event) => {
+      const clickGesture = gesture;
+      gesture = null;
+      if (!enabled || sending || event.button !== 0 || event.detail === 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !targetForPins(event.target)) return;
+      if (event.detail > 1) {
+        clearPendingPin();
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      const selection = document.getSelection();
+      if (!clickGesture?.valid || (selection && !selection.isCollapsed)) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closePinPopover();
+      clearPendingPin();
+      pendingPin = createPinAnchor(event.target, { x: event.clientX, y: event.clientY });
+      schedulePins();
+      // Show the draft marker now, but let a native double click select a word before opening the editor.
+      placementTimer = window.setTimeout(() => {
+        const anchor = pendingPin;
+        clearPendingPin();
+        if (anchor && enabled && !getSelection()) openPanel(anchor);
+      }, 500);
+    }, { capture: true });
+
+    pageComment.addEventListener('click', () => openPanel(body.value.trim() ? attached : null));
+    pinPopoverClose.addEventListener('click', () => closePinPopover(true));
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Element && !event.target.closest('#review-pin-popover, [data-review-pin]')) closePinPopover();
+    }, { capture: true });
+
+    launcher.addEventListener('pointerdown', (event) => {
+      if (selected) event.preventDefault();
+    });
+    launcher.addEventListener('click', () => {
+      if (selected) openPanel(selected.anchor);
+      else if (panel.hidden) openPanel();
+      else closePanel();
+    });
+    close?.addEventListener('click', () => closePanel());
+    document.getElementById('cb-launcher')?.addEventListener('click', () => {
+      if (!panel.hidden) closePanel(false);
+    });
+    mode.addEventListener('change', () => {
+      enabled = mode.checked;
+      try { localStorage.setItem(storageKey, enabled ? 'on' : 'off'); } catch {}
+      syncMode();
+      setStatus('');
+    });
+    removeAnchor.addEventListener('click', () => {
+      setAttachment(null);
+      body.focus();
+    });
+    selectionAction.addEventListener('pointerdown', (event) => event.preventDefault());
+    selectionAction.addEventListener('click', () => {
+      if (selected) openPanel(selected.anchor);
+    });
+    document.addEventListener('selectionchange', captureSelection);
+    window.addEventListener('scroll', placeSelectionAction, { passive: true });
+    window.addEventListener('resize', placeSelectionAction, { passive: true });
+    document.addEventListener('scroll', (event) => {
+      if (!(event.target instanceof Node) || !pinPopover.contains(event.target)) schedulePins();
+    }, { capture: true, passive: true });
+    window.addEventListener('resize', schedulePins, { passive: true });
+    window.visualViewport?.addEventListener('resize', schedulePins, { passive: true });
+    window.visualViewport?.addEventListener('scroll', schedulePins, { passive: true });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(schedulePins).observe(document.body);
+    document.addEventListener('keydown', (event) => {
+      if (event.altKey && event.shiftKey && event.code === 'KeyC') {
+        event.preventDefault();
+        openPanel(getSelection()?.anchor ?? (body.value.trim() ? attached : null));
+      } else if (event.key === 'Escape' && !pinPopover.hidden) {
+        event.preventDefault();
+        closePinPopover(true);
+      } else if (event.key === 'Escape' && !panel.hidden && panel.contains(document.activeElement)) {
+        event.preventDefault();
+        closePanel();
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!enabled || sending) return;
+      const message = body.value.trim();
+      if (!message) {
+        setStatus('Schreiben Sie zuerst einen Kommentar.');
+        body.focus();
+        return;
+      }
+
+      sending = true;
+      submit.disabled = true;
+      body.readOnly = true;
+      setStatus('Kommentar wird gespeichert …');
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ page, body: message, anchor: attached }),
+        });
+        if (!response.ok) throw new Error();
+        const data = await response.json() as { comment: Comment };
+        comments = [data.comment, ...comments.filter((comment) => comment.id !== data.comment.id)];
+        renderComments();
+        body.value = '';
+        setAttachment(null);
+        if (enabled && isPin(data.comment.anchor)) {
+          closePanel(false);
+          requestAnimationFrame(() => {
+            if (pins.get(data.comment.id)?.element.hidden === false) {
+              openPinPopover(data.comment.id);
+              return;
+            }
+            openPanel(undefined, false);
+            history.open = true;
+            setStatus('Kommentar gespeichert.');
+          });
+        } else {
+          openPanel(undefined, false);
+          history.open = true;
+          setStatus('Kommentar gespeichert.');
+        }
+        void loadComments();
+      } catch {
+        setStatus('Der Kommentar konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.');
+      } finally {
+        sending = false;
+        submit.disabled = false;
+        body.readOnly = false;
+      }
+    });
+
+    syncMode();
+    void loadComments();
+  }
+</script>

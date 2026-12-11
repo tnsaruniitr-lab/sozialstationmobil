@@ -4,8 +4,8 @@ import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { company, faqs, steps, ratgeberArticles } from '../../data/site';
-import { faqSchema } from '../../lib/schema';
+import { company, ratgeberArticles } from '../../data/site';
+import { articleSchema, faqSchema } from '../../lib/schema';
 
 const breadcrumbs = [
   { name: 'Startseite', href: '/' },
@@ -15,21 +15,40 @@ const breadcrumbs = [
 
 const otherArticles = ratgeberArticles.filter((a) => a.slug !== 'pflegekosten-pflegegrad');
 
-// Leistungsbeträge der Pflegekasse, Stand 2025 (Pflegesachleistung ambulant).
-// ⚠️ Beträge werden gesetzlich angepasst – vor Live-Gang prüfen.
+const title = 'Pflegekosten und Pflegegrad: Was zahlt die Pflegekasse?';
+const description = 'Pflegekosten zu Hause: Was Pflegekasse und Krankenkasse übernehmen können, wann Eigenanteile entstehen und welche Leistungen vom Pflegegrad abhängen.';
+const faqs = [
+  {
+    question: 'Was kostet ambulante Pflege zu Hause?',
+    answer: 'Die Kosten hängen von Art, Umfang und Häufigkeit der Einsätze ab. Ambulante Pflegesachleistungen werden bis zum gesetzlichen Höchstbetrag übernommen. Fragen Sie nach einem schriftlichen Kostenvoranschlag, wenn Sie Leistungen vereinbaren.',
+  },
+  {
+    question: 'Was ist der Unterschied zwischen Pflegegeld und Pflegesachleistungen?',
+    answer: 'Pflegegeld kommt ab Pflegegrad 2 infrage, wenn die häusliche Pflege selbst organisiert ist. Mit Pflegesachleistungen werden bestimmte Leistungen eines zugelassenen Pflegedienstes finanziert. Unter bestimmten Voraussetzungen lässt sich beides kombinieren.',
+  },
+  {
+    question: 'Wer zahlt für ärztlich verordnete Behandlungspflege?',
+    answer: 'Die gesetzliche Krankenkasse entscheidet über die Genehmigung häuslicher Krankenpflege. Je nach Einzelfall kann eine gesetzliche Zuzahlung anfallen.',
+  },
+];
+
 const pflegegrade = [
-  { grad: 'Pflegegrad 1', sachleistung: '–', pflegegeld: '–', entlastung: '131 €', note: 'Nur Entlastungsbetrag' },
-  { grad: 'Pflegegrad 2', sachleistung: '796 €', pflegegeld: '347 €', entlastung: '131 €', note: '' },
-  { grad: 'Pflegegrad 3', sachleistung: '1.497 €', pflegegeld: '599 €', entlastung: '131 €', note: '' },
-  { grad: 'Pflegegrad 4', sachleistung: '1.859 €', pflegegeld: '800 €', entlastung: '131 €', note: '' },
-  { grad: 'Pflegegrad 5', sachleistung: '2.299 €', pflegegeld: '990 €', entlastung: '131 €', note: '' },
+  { grad: 'Pflegegrad 1', sachleistung: 'Nicht vorgesehen', pflegegeld: 'Nicht vorgesehen', entlastung: 'Für bestimmte Angebote' },
+  { grad: 'Pflegegrad 2 bis 5', sachleistung: 'Je nach Pflegegrad', pflegegeld: 'Je nach Pflegegrad', entlastung: 'Für bestimmte Angebote' },
+];
+
+const steps = [
+  { title: 'Antrag stellen', text: 'Wenden Sie sich an die Pflegekasse oder die private Pflegepflichtversicherung.' },
+  { title: 'Begutachtung vorbereiten', text: 'Halten Sie Arztberichte bereit und notieren Sie den konkreten Hilfebedarf im Alltag.' },
+  { title: 'Bescheid prüfen', text: 'Die Pflegekasse teilt Ihnen ihre Entscheidung schriftlich mit.' },
+  { title: 'Leistungen absprechen', text: 'Besprechen Sie mit der Pflegekasse und dem Pflegedienst, welche Leistungen zu Ihrem Bedarf passen.' },
 ];
 ---
 <BaseLayout
-  title="Pflegekosten & Pflegegrad – Was zahlt die Pflegekasse?"
-  description="Was kostet ein ambulanter Pflegedienst? Übersicht zu Pflegegraden, Leistungsbeträgen der Pflegekasse (Stand 2025), Entlastungsbetrag 131 € und Pflegegrad-Antrag. Verständlich erklärt von der Sozialstation Mobil Berlin."
+  title={title}
+  description={description}
   breadcrumbs={breadcrumbs}
-  schema={[faqSchema(faqs)]}
+  schema={[articleSchema({ headline: title, description, url: "/ratgeber/pflegekosten-pflegegrad/" }), faqSchema(faqs)]}
 >
   <section class="bg-gradient-to-b from-brand-50 to-sand-50">
     <div class="container-page py-10 lg:py-16">
@@ -40,9 +59,8 @@ const pflegegrade = [
           Pflegekosten &amp; Pflegegrad einfach erklärt
         </h1>
         <p class="mt-5 text-lg text-ink-soft">
-          Was kostet ein ambulanter Pflegedienst – und wer zahlt das eigentlich? Hier finden Sie
-          verständliche Antworten zu Pflegegraden, den Leistungen der Pflege- und Krankenkasse
-          und dem Weg zu Ihrem Pflegegrad.
+          Die Kosten ambulanter Pflege richten sich nach den vereinbarten Leistungen. Je nach Leistung
+          sind die Pflegekasse oder die Krankenkasse zuständig. Ein Eigenanteil kann anfallen.
         </p>
       </div>
     </div>
@@ -52,8 +70,8 @@ const pflegegrade = [
     <article class="prose-care max-w-none min-w-0">
       <h2>Wer übernimmt die Kosten der ambulanten Pflege?</h2>
       <p>
-        Für gesetzlich Versicherte mit anerkanntem Pflegegrad tragen in der Regel zwei Stellen
-        den Großteil der Kosten. Welche Kasse zuständig ist, hängt von der Art der Leistung ab:
+        Die Pflegekasse finanziert bestimmte Leistungen bei Pflegebedürftigkeit je nach anerkanntem
+        Pflegegrad. Für ärztlich verordnete häusliche Krankenpflege ist die Krankenkasse zuständig.
       </p>
 
       <div class="not-prose my-8 grid gap-5 sm:grid-cols-2">
@@ -63,8 +81,8 @@ const pflegegrade = [
           </span>
           <h3 class="mt-4 font-display text-lg font-bold text-brand-950">Pflegekasse (SGB XI)</h3>
           <p class="mt-2 text-ink-soft">
-            Zahlt für die <strong class="text-ink">Grundpflege</strong> und Betreuung –
-            z. B. Hilfe bei Körperpflege, Ernährung und Mobilität. Höhe abhängig vom Pflegegrad.
+            Ab Pflegegrad 2 kann die Pflegekasse <strong class="text-ink">Pflegesachleistungen</strong>
+            für Körperpflege, pflegerische Betreuung und Hilfen im Haushalt bis zum jeweiligen Höchstbetrag übernehmen.
           </p>
         </div>
         <div class="card p-6">
@@ -73,18 +91,17 @@ const pflegegrade = [
           </span>
           <h3 class="mt-4 font-display text-lg font-bold text-brand-950">Krankenkasse (SGB V)</h3>
           <p class="mt-2 text-ink-soft">
-            Zahlt für die ärztlich verordnete <strong class="text-ink">Behandlungspflege</strong> –
-            z. B. Medikamentengabe, Injektionen oder Verbandwechsel. Für Sie meist kostenfrei.
+            Kann ärztlich verordnete <strong class="text-ink">Behandlungspflege</strong> übernehmen,
+            etwa Medikamentengabe oder Verbandwechsel. Eine Zuzahlung ist je nach Einzelfall möglich.
           </p>
         </div>
       </div>
 
-      <h2>Die Leistungsbeträge der Pflegekasse im Überblick</h2>
+      <h2>Leistungen für häusliche Pflege nach Pflegegrad</h2>
       <p>
-        Mit einem anerkannten Pflegegrad stehen Ihnen monatliche Leistungen zu. Wenn ein
-        ambulanter Pflegedienst die Pflege übernimmt, spricht man von der
-        <strong>Pflegesachleistung</strong>. Übernehmen Angehörige die Pflege, gibt es
-        stattdessen das <strong>Pflegegeld</strong>. Beides lässt sich auch kombinieren.
+        Ab Pflegegrad 2 können Sie <strong>Pflegesachleistungen</strong> eines zugelassenen
+        Pflegedienstes beanspruchen. Wenn Sie die Pflege selbst organisieren, kommt
+        <strong>Pflegegeld</strong> infrage. Beides lässt sich unter bestimmten Voraussetzungen kombinieren.
       </p>
 
       <div class="not-prose my-8 overflow-x-auto rounded-3xl border border-sand-200 shadow-soft">
@@ -110,22 +127,19 @@ const pflegegrade = [
         </table>
       </div>
       <p class="not-prose text-sm text-ink-soft">
-        Monatliche Beträge, Stand 2025 (ambulante Leistungen). Die Werte werden gesetzlich
-        angepasst – wir nennen Ihnen im Beratungsgespräch gerne die aktuell gültigen Beträge.
+        Die aktuellen Höchstbeträge finden Sie in der <a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/leistungen-der-pflegeversicherung/leistungen-im-ueberblick">Leistungsübersicht des Bundesgesundheitsministeriums</a>.
       </p>
 
-      <h2>Der Entlastungsbetrag: 131 € pro Monat für alle</h2>
+      <h2 id="entlastungsbetrag">Wofür ist der Entlastungsbetrag gedacht?</h2>
       <p>
-        Zusätzlich steht jedem Menschen mit Pflegegrad 1 bis 5 ein <strong>Entlastungsbetrag von
-        131 € monatlich</strong> zu (§ 45b SGB XI). Diesen können Sie z. B. für Betreuung,
-        Begleitung oder hauswirtschaftliche Hilfe einsetzen. Nicht genutzte Beträge verfallen
-        nicht sofort – sie lassen sich innerhalb des Jahres ansparen.
+        Bei häuslicher Pflege können Menschen mit Pflegegrad 1 bis 5 den <strong>Entlastungsbetrag</strong>
+        für bestimmte Leistungen nach § 45b SGB XI einsetzen, darunter anerkannte Angebote
+        zur Unterstützung im Alltag. Ihre Pflegekasse informiert über geeignete Angebote und die Erstattung.
       </p>
 
       <h2>So beantragen Sie einen Pflegegrad</h2>
       <p>
-        Der Weg zum Pflegegrad ist einfacher, als viele denken. In vier Schritten zum Ziel –
-        und wir unterstützen Sie gerne dabei:
+        Stellen Sie einen Antrag bei Ihrer Pflegekasse. Das Verfahren umfasst typischerweise diese Schritte.
       </p>
       <ol class="not-prose my-8 grid gap-4">
         {steps.map((step, i) => (
@@ -139,9 +153,8 @@ const pflegegrade = [
         ))}
       </ol>
       <p>
-        Tipp: Bereiten Sie sich auf den Begutachtungstermin durch den Medizinischen Dienst (MD)
-        gut vor und führen Sie ein kurzes Pflegetagebuch. Gerne geben wir Ihnen dazu hilfreiche
-        Hinweise an die Hand.
+        Weitere Informationen zur Begutachtung und zum Bescheid finden Sie in unserem Ratgeber
+        <a href="/ratgeber/pflegegrad-beantragen/">Pflegegrad beantragen</a>.
       </p>
     </article>
 
@@ -149,10 +162,10 @@ const pflegegrade = [
     <aside class="lg:sticky lg:top-28 lg:h-fit">
       <div class="rounded-[2rem] bg-brand-800 p-7 text-white shadow-lift">
         <Icon name="euro" class="h-10 w-10 text-accent-400" />
-        <h2 class="mt-4 font-display text-xl font-bold">Kostenlose Kostenübersicht</h2>
+        <h2 class="mt-4 font-display text-xl font-bold">Pflegeleistungen anfragen</h2>
         <p class="mt-2 text-brand-100">
-          Wir erstellen Ihnen unverbindlich eine transparente Übersicht – inklusive möglichem
-          Eigenanteil für Ihre persönliche Situation.
+          Kontaktieren Sie unser Büro, wenn Sie Fragen zu unserem Pflegeangebot und zu den
+          Leistungen haben, die für Sie infrage kommen.
         </p>
         <a href="/kontakt/" class="btn btn-primary mt-6 w-full">Beratung anfragen</a>
         <a href={`tel:${company.phoneHref}`} class="mt-4 flex items-center justify-center gap-2 font-display font-bold text-white hover:text-accent-300">
@@ -200,5 +213,5 @@ const pflegegrade = [
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand title="Pflege anfragen" text="Kontaktieren Sie uns zu den Pflegeleistungen der Sozialstation Mobil." />
 </BaseLayout>

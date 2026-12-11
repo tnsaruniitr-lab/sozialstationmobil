@@ -11,22 +11,22 @@ const breadcrumbs = [
 ];
 
 const values = [
-  { icon: 'heart', title: 'Würde', text: 'Jeder Mensch verdient Respekt. Wir pflegen einfühlsam und bewahren Selbstbestimmung.' },
-  { icon: 'shield', title: 'Verlässlichkeit', text: 'Auf uns ist Verlass – pünktlich, fachkundig und rund um die Uhr, auch am Wochenende.' },
-  { icon: 'pin', title: 'Nähe', text: 'Fest verwurzelt in Reinickendorf. Wir kennen den Kiez und sind schnell bei Ihnen.' },
-  { icon: 'award', title: 'Fachlichkeit', text: 'Examinierte Fachkräfte, regelmäßige Fortbildung und moderne Pflegestandards.' },
+  { icon: 'heart', title: 'Zuwendung', text: 'Die Bedürfnisse der Menschen, die wir pflegen, stehen im Mittelpunkt.' },
+  { icon: 'shield', title: 'Abstimmung', text: 'Wir legen Wert auf eine enge Abstimmung bei der Einsatzplanung.' },
+  { icon: 'pin', title: 'Nähe', text: 'Unser Büro liegt am Wilhelmsruher Damm in Berlin-Reinickendorf.' },
+  { icon: 'award', title: 'Fachlichkeit', text: 'Qualifizierte Pflegekräfte und fachliche Weiterbildung.' },
 ];
 
-const promises = [
-  'Feste Bezugspflegekräfte – Sie werden von vertrauten Gesichtern versorgt.',
-  'Transparente Beratung zu Leistungen, Pflegegrad und Kosten – ohne Fachchinesisch.',
-  'Enge Zusammenarbeit mit Haus- und Fachärzten, Apotheken und Sanitätshäusern.',
-  'Einbindung der Angehörigen auf Augenhöhe.',
+const careAreas = [
+  'Körperpflege und Unterstützung im Haushalt',
+  'Ärztlich verordnete Behandlungspflege',
+  'Diabetologische Fachpflege und Wundversorgung',
+  'Entlastung im Alltag und Wohngemeinschaften für Menschen mit Demenz',
 ];
 ---
 <BaseLayout
   title="Über uns – Ihr Pflegedienst aus Berlin-Reinickendorf"
-  description="Lernen Sie die Sozialstation Mobil kennen: ambulanter Fachpflegedienst in Berlin-Reinickendorf mit Herz, Erfahrung und einem klaren Leitbild – Würde, Verlässlichkeit, Nähe und Fachlichkeit."
+  description="Die Sozialstation Mobil GmbH bietet häusliche Kranken- und Altenpflege in Berlin-Reinickendorf und Pankow. Lernen Sie den Pflegedienst und seine Leistungen kennen."
   breadcrumbs={breadcrumbs}
 >
   <section class="bg-gradient-to-b from-brand-50 to-sand-50">
@@ -36,35 +36,35 @@ const promises = [
         <div>
           <p class="eyebrow">Über die Sozialstation Mobil</p>
           <h1 class="mt-3 font-display text-4xl font-extrabold leading-tight text-brand-950 md:text-5xl">
-            Pflege mit Herz – aus dem Kiez, für den Kiez
+            Ambulante Pflege in Berlin-Reinickendorf
           </h1>
           <p class="mt-5 text-lg text-ink-soft">
-            Wir sind ein ambulanter Fachpflegedienst aus Berlin-Reinickendorf. Unser Anspruch:
-            Menschen so zu versorgen, wie wir es uns für unsere eigenen Angehörigen wünschen
-            würden – kompetent, verlässlich und mit echter Zuwendung.
+            Die Sozialstation Mobil GmbH bietet häusliche Kranken- und Altenpflege in Reinickendorf
+            und Pankow. Wir helfen bei der Körperpflege und im Haushalt und übernehmen
+            ärztlich verordnete Pflegeleistungen zu Hause.
           </p>
         </div>
         <div class="relative">
           <div class="grid grid-cols-2 gap-4">
             <div class="rounded-[2rem] bg-brand-700 p-7 text-white shadow-soft">
               <Icon name="heart-hands" class="h-9 w-9 text-accent-300" />
-              <p class="mt-3 font-display text-lg font-bold">Mit Herz</p>
-              <p class="mt-1 text-sm text-brand-100">Pflege, die den Menschen sieht.</p>
+              <p class="mt-3 font-display text-lg font-bold">Häusliche Pflege</p>
+              <p class="mt-1 text-sm text-brand-100">Unterstützung im vertrauten Zuhause.</p>
             </div>
             <div class="mt-8 rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-sand-200">
               <Icon name="award" class="h-9 w-9 text-brand-600" />
-              <p class="mt-3 font-display text-lg font-bold text-brand-950">Examiniert</p>
-              <p class="mt-1 text-sm text-ink-soft">Qualifizierte Fachkräfte.</p>
+              <p class="mt-3 font-display text-lg font-bold text-brand-950">Fachpflege</p>
+              <p class="mt-1 text-sm text-ink-soft">Wundversorgung und Diabetespflege.</p>
             </div>
             <div class="rounded-[2rem] bg-accent-500 p-7 text-white shadow-soft">
               <Icon name="clock" class="h-9 w-9" />
-              <p class="mt-3 font-display text-lg font-bold">Rund um die Uhr</p>
-              <p class="mt-1 text-sm text-accent-50">7 Tage die Woche da.</p>
+              <p class="mt-3 font-display text-lg font-bold">Demenz-WG</p>
+              <p class="mt-1 text-sm text-accent-50">Betreute Wohngemeinschaften.</p>
             </div>
             <div class="-mt-8 rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-sand-200">
               <Icon name="pin" class="h-9 w-9 text-brand-600" />
               <p class="mt-3 font-display text-lg font-bold text-brand-950">Vor Ort</p>
-              <p class="mt-1 text-sm text-ink-soft">Verwurzelt in Reinickendorf.</p>
+              <p class="mt-1 text-sm text-ink-soft">Büro in Berlin-Reinickendorf.</p>
             </div>
           </div>
         </div>
@@ -77,20 +77,18 @@ const promises = [
     <div class="mx-auto max-w-3xl text-center">
       <p class="eyebrow justify-center">Unser Leitbild</p>
       <h2 class="mt-3 font-display text-3xl font-extrabold text-brand-950 md:text-4xl">
-        Damit Pflege zuhause gelingt
+        Damit Pflege zu Hause gelingt
       </h2>
       <p class="mt-5 text-lg text-ink-soft">
-        Die meisten Menschen möchten so lange wie möglich in den eigenen vier Wänden leben –
-        umgeben von Vertrautem. Genau das ermöglichen wir: eine professionelle Versorgung,
-        die sich dem Menschen anpasst, nicht umgekehrt. Würdevoll, individuell und verlässlich.
+        Die ambulante Pflege unterstützt Menschen in ihrer vertrauten Umgebung. Unser Team plant
+        die Pflegeeinsätze in enger Absprache.
       </p>
     </div>
 
     <figure class="mx-auto mt-12 max-w-3xl rounded-[2rem] bg-brand-50 p-8 text-center ring-1 ring-brand-100 md:p-10">
       <Icon name="quote" class="mx-auto h-9 w-9 text-accent-400" />
       <blockquote class="mt-4 font-display text-xl font-semibold leading-relaxed text-brand-900 md:text-2xl">
-        „Ich komme mir manchmal vor wie der kleine David mit dem Riesen Goliath. Aber ich denke,
-        in diesem Kampf ist ein warmes Herz der einzige Stein zum Werfen."
+        „Aber ich denke, in diesem Kampf ist ein warmes Herz der einzige Stein zum Werfen.“
       </blockquote>
       <figcaption class="mt-4 text-sm font-semibold text-ink-soft">— Agnes Karll, Begründerin der modernen Pflege</figcaption>
     </figure>
@@ -108,20 +106,20 @@ const promises = [
     </div>
   </section>
 
-  <!-- Versprechen -->
+  <!-- Pflegeangebote -->
   <section class="bg-white">
     <div class="container-page py-16 md:py-20">
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <div>
-          <p class="eyebrow">Unser Versprechen</p>
+          <p class="eyebrow">Unsere Leistungen</p>
           <h2 class="mt-3 font-display text-3xl font-extrabold text-brand-950 md:text-4xl">
-            Worauf Sie sich bei uns verlassen können
+            Was die ambulante Pflege umfasst
           </h2>
           <ul class="mt-8 space-y-4">
-            {promises.map((p) => (
+            {careAreas.map((area) => (
               <li class="flex items-start gap-3">
                 <Icon name="check-circle" class="mt-0.5 h-6 w-6 shrink-0 text-accent-500" />
-                <span class="text-ink">{p}</span>
+                <span class="text-ink">{area}</span>
               </li>
             ))}
           </ul>
@@ -138,10 +136,7 @@ const promises = [
               <p class="text-ink-soft">Geschäftsführer</p>
             </div>
           </div>
-          <blockquote class="mt-6 text-lg text-ink">
-            „Gute Pflege entsteht aus Vertrauen. Deshalb setzen wir auf feste Bezugspflegekräfte,
-            klare Absprachen und ein Team, das mit Herz bei der Sache ist."
-          </blockquote>
+          <p class="mt-6 text-lg text-ink">Sozialstation Mobil GmbH</p>
         </div>
       </div>
     </div>
@@ -157,14 +152,13 @@ const promises = [
             So planen wir Ihre Versorgung
           </h2>
           <p class="mt-4 text-lg text-ink-soft">
-            Gute Pflege braucht gute Organisation. Unser Büroteam koordiniert die Einsätze sorgfältig
-            und bleibt für Sie und Ihre Angehörigen jederzeit ansprechbar.
+            Unser Büro ist montags bis freitags von 8:00 bis 16:30 Uhr telefonisch erreichbar.
+            Dort können Sie Ihren Pflegebedarf und die nächsten Schritte mit uns besprechen.
           </p>
           <ul class="mt-6 space-y-3">
             {[
-              'Im Büro sind wir immer für Sie erreichbar.',
-              'Die Einsatzplanung geschieht in intensiver Absprache mit Ihnen.',
-              'Erleben Sie die Welt der Sozialstation Mobil.',
+              'Pflegebedarf und gewünschte Unterstützung besprechen.',
+              'Einsätze mit dem Büro abstimmen.',
             ].map((point) => (
               <li class="flex items-start gap-3">
                 <Icon name="check-circle" class="mt-0.5 h-6 w-6 shrink-0 text-accent-500" />
@@ -175,7 +169,7 @@ const promises = [
         </div>
 
         <figure class="overflow-hidden rounded-[2.5rem] shadow-lift ring-1 ring-sand-200">
-          <img src="/images/team/team-buero.jpg" alt="Das Büroteam der Sozialstation Mobil bei der Einsatzplanung am Telefon" width="980" height="736" loading="lazy" class="block w-full" />
+          <img src="/images/team/team-buero.jpg" alt="Eine Gruppe von Menschen in einem Büro, zwei davon am Schreibtisch" width="980" height="736" loading="lazy" class="block w-full" />
         </figure>
       </div>
     </div>
@@ -189,8 +183,8 @@ const promises = [
           <p class="eyebrow text-accent-300"><Icon name="pin" class="h-4 w-4" /> Versorgungsgebiet</p>
           <h2 class="mt-3 font-display text-3xl font-extrabold text-white">Im Berliner Norden für Sie da</h2>
           <p class="mt-4 text-brand-100">
-            Von unserem Standort am {company.address.street} erreichen wir Sie schnell –
-            in ganz Reinickendorf und Teilen von Pankow.
+            Vom Standort am {company.address.street} aus betreuen wir Menschen in
+            Reinickendorf und Pankow. Fragen Sie uns gern nach der Versorgung an Ihrem Wohnort.
           </p>
         </div>
         <ul class="flex flex-wrap gap-2.5">
@@ -202,5 +196,5 @@ const promises = [
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand title="Pflege anfragen" text="Rufen Sie uns an oder schreiben Sie uns, wenn Sie Fragen zu unserem Pflegeangebot haben." />
 </BaseLayout>

@@ -11,7 +11,7 @@ const breadcrumbs = [
 ];
 ---
 <BaseLayout
-  title="Pflege-Ratgeber – verständlich erklärt"
+  title="Pflege-Ratgeber zu Pflegegrad, Kosten und häuslicher Pflege"
   description="Der Pflege-Ratgeber der Sozialstation Mobil: Pflegekosten & Pflegegrad, Pflegegrad beantragen, Verhinderungs- & Kurzzeitpflege, häusliche Krankenpflege und Pflege bei Demenz – verständlich erklärt für Berlin."
   breadcrumbs={breadcrumbs}
 >
@@ -24,9 +24,8 @@ const breadcrumbs = [
           Pflege verständlich erklärt
         </h1>
         <p class="mt-5 text-lg text-ink-soft">
-          Pflegegrad, Kosten, Anträge, Auszeiten für Angehörige – das deutsche Pflegesystem wirkt
-          oft kompliziert. In unserem Ratgeber erklären wir die wichtigsten Themen in klarer Sprache,
-          damit Sie gut informiert die richtigen Entscheidungen treffen können.
+          Hier erfahren Sie, bei welcher Stelle Sie einen Pflegegrad beantragen, welche Leistungen
+          Pflege- und Krankenkasse übernehmen können und welche Unterstützung Angehörige finden.
         </p>
       </div>
     </div>
@@ -54,16 +53,12 @@ const breadcrumbs = [
       <div class="flex flex-col justify-center rounded-[2rem] bg-brand-800 p-7 text-white">
         <Icon name="phone" class="h-9 w-9 text-accent-400" />
         <h2 class="mt-4 font-display text-xl font-bold">Lieber persönlich fragen?</h2>
-        <p class="mt-2 text-brand-100">Wir beantworten Ihre Fragen kostenlos und unverbindlich – rufen Sie uns einfach an.</p>
+        <p class="mt-2 text-brand-100">Wenden Sie sich an unser Büro, wenn Sie Fragen zu unserem Pflegeangebot haben.</p>
         <a href="/kontakt/" class="btn btn-primary mt-6 w-fit">Beratung anfragen</a>
       </div>
     </div>
 
-    <p class="mt-8 text-sm text-ink-soft">
-      Hinweis: Unsere Ratgeber-Artikel dienen der allgemeinen Information und ersetzen keine
-      individuelle Beratung. Gesetzliche Beträge (Stand 2025) werden regelmäßig angepasst.
-    </p>
   </section>
 
-  <CtaBand />
+  <CtaBand title="Pflege anfragen" text="Kontaktieren Sie uns zu den Pflegeleistungen der Sozialstation Mobil." />
 </BaseLayout>

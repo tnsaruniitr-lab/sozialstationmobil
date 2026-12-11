@@ -1,0 +1,157 @@
+---
+import Icon from './Icon.astro';
+
+const backgrounds = [
+  { key: 'zeit-fuereinander', label: 'Zeit füreinander', video: '/videos/hero-variant-1.mp4', poster: '/videos/hero-variant-1.jpg' },
+  { key: 'pflege-zu-hause', label: 'Pflege zu Hause', video: '/videos/hero-variant-2.mp4', poster: '/videos/hero-variant-2.jpg' },
+  { key: 'gemeinsam-im-alltag', label: 'Gemeinsam im Alltag', video: '/videos/hero-variant-3.mp4', poster: '/videos/hero-variant-3.jpg' },
+  { key: 'original', label: 'Original', video: '/videos/hero.mp4', poster: '/videos/hero-poster.jpg' },
+];
+
+const chip = 'flex min-h-10 items-center gap-2 rounded-full bg-brand-950/95 px-3.5 py-2 font-semibold text-white shadow-lift ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400';
+---
+
+<div id="hero-background-switch" class="fixed bottom-[7.15rem] left-4 z-[71] text-sm" hidden>
+  <div class="flex items-center gap-2">
+    <details id="hero-background-picker" class="group relative">
+      <summary id="hero-background-trigger" class:list={[chip, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden']}>
+        <Icon name="sliders" class="h-4 w-4 text-accent-300" />
+        <span>Hintergrund<span class="sr-only">, </span></span>
+        <span id="hero-background-current" class="sr-only sm:not-sr-only sm:text-accent-200">Original</span>
+        <Icon name="chevron-down" class="h-4 w-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+      </summary>
+      <fieldset class="absolute bottom-full left-0 mb-2 max-h-[50vh] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border-0 bg-brand-950/95 p-1.5 font-semibold shadow-lift ring-1 ring-white/15 backdrop-blur">
+        <legend class="sr-only">Bewegte Hintergründe</legend>
+        {backgrounds.map((background) => (
+          <label class="relative flex cursor-pointer items-center gap-2.5 rounded-xl p-2 text-brand-100 hover:bg-white/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-accent-300">
+            <input
+              type="radio"
+              name="hero-background"
+              value={background.key}
+              checked={background.key === 'original'}
+              data-label={background.label}
+              data-video={background.video}
+              data-poster={background.poster}
+              class="peer sr-only"
+            />
+            <img src={background.poster} alt="" width="64" height="36" loading="lazy" class="h-9 w-16 shrink-0 rounded-md object-cover" />
+            <span class="flex-1 peer-checked:text-white">{background.label}</span>
+            <span class="text-accent-300 opacity-0 peer-checked:opacity-100"><Icon name="check" class="h-4 w-4" /></span>
+          </label>
+        ))}
+      </fieldset>
+    </details>
+    <button
+      id="hero-background-motion"
+      type="button"
+      class:list={[chip, 'px-3']}
+      aria-label="Hintergrundvideo abspielen"
+      title="Hintergrundvideo abspielen"
+      hidden
+    >
+      <svg data-play-icon class="h-4 w-4 text-accent-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 12 7-12 7Z" /></svg>
+      <svg data-pause-icon class="hidden h-4 w-4 text-accent-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const switcher = document.getElementById('hero-background-switch');
+    const picker = document.querySelector<HTMLDetailsElement>('#hero-background-picker');
+    const trigger = document.getElementById('hero-background-trigger');
+    const current = document.getElementById('hero-background-current');
+    const motionButton = document.querySelector<HTMLButtonElement>('#hero-background-motion');
+    const video = document.querySelector<HTMLVideoElement>('#hero-background-video');
+    if (!switcher || !picker || !trigger || !current || !motionButton || !video) return;
+
+    const options = [...picker.querySelectorAll<HTMLInputElement>('input[name="hero-background"]')];
+    let storedBackground: string | null = null;
+    try { storedBackground = localStorage.getItem('heroBackground'); } catch {}
+    const initial = options.find((option) => option.value === storedBackground) ?? options.find((option) => option.defaultChecked);
+    if (!initial) return;
+
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const playIcon = motionButton.querySelector('[data-play-icon]');
+    const pauseIcon = motionButton.querySelector('[data-pause-icon]');
+    let selected = initial;
+    let pausedByUser = false;
+    let motionAllowedByUser = false;
+
+    const renderMotionButton = () => {
+      const label = video.paused ? 'Hintergrundvideo abspielen' : 'Hintergrundvideo pausieren';
+      motionButton.setAttribute('aria-label', label);
+      motionButton.title = label;
+      motionButton.hidden = !root.classList.contains('hero-video');
+      playIcon?.classList.toggle('hidden', !video.paused);
+      pauseIcon?.classList.toggle('hidden', video.paused);
+    };
+
+    const syncPlayback = () => {
+      const source = selected.dataset.video;
+      if (!source || !root.classList.contains('hero-video') || document.hidden || pausedByUser || (reducedMotion.matches && !motionAllowedByUser)) {
+        video.pause();
+        renderMotionButton();
+        return;
+      }
+      if (video.getAttribute('src') !== source) video.src = source;
+      video.muted = true;
+      void video.play().catch(renderMotionButton);
+    };
+
+    const select = (option: HTMLInputElement) => {
+      selected = option;
+      option.checked = true;
+      current.textContent = root.classList.contains('hero-video') ? (option.dataset.label ?? '') : 'Standbild';
+      if (option.dataset.poster) video.poster = option.dataset.poster;
+      if (video.hasAttribute('src') && video.getAttribute('src') !== option.dataset.video) {
+        video.removeAttribute('src');
+        video.load();
+      }
+      syncPlayback();
+    };
+
+    const activate = (option: HTMLInputElement) => {
+      if (option === selected && root.classList.contains('hero-video')) return;
+      root.classList.remove('hero-vollbild', 'hero-rahmen');
+      root.classList.add('hero-video');
+      try {
+        localStorage.setItem('heroBackground', option.value);
+        localStorage.setItem('heroVariant', 'video');
+      } catch {}
+      select(option);
+    };
+    options.forEach((option) => {
+      const activateOption = () => activate(option);
+      option.addEventListener('change', activateOption);
+      option.addEventListener('click', activateOption);
+    });
+
+    motionButton.addEventListener('click', () => {
+      pausedByUser = !video.paused;
+      motionAllowedByUser = video.paused;
+      syncPlayback();
+    });
+    video.addEventListener('play', renderMotionButton);
+    video.addEventListener('pause', renderMotionButton);
+    document.addEventListener('visibilitychange', syncPlayback);
+    reducedMotion.addEventListener('change', () => {
+      motionAllowedByUser = false;
+      syncPlayback();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !picker.open) return;
+      picker.open = false;
+      trigger.focus();
+    });
+
+    select(initial);
+    renderMotionButton();
+    switcher.hidden = false;
+  })();
+</script>

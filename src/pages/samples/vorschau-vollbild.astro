@@ -8,14 +8,14 @@ const hero = '/images/hero-care.jpg';
 <BaseLayout title="Vorschau – Hero mit Vollbild-Hintergrund" noindex>
   <div class="bg-accent-600 text-center text-sm font-semibold text-white">
     <div class="container-page py-2">
-      Design-Vorschau · Variante „Vollflächiges Hintergrundbild" · die Live-Seite bleibt unverändert ·
+      Design-Vorschau · Variante „Vollflächiges Hintergrundbild“ ·
       <a href="/samples/vorschau-foto-rahmen/" class="underline underline-offset-2 hover:text-accent-100">zur Rahmen-Variante →</a>
     </div>
   </div>
 
   <!-- HERO: Vollflächiges Hintergrundbild -->
   <section class="relative overflow-hidden">
-    <img src={hero} alt="Eine Pflegekraft der Sozialstation Mobil hält die Hände einer lächelnden Seniorin in einem hellen Wohnzimmer." class="absolute inset-0 h-full w-full object-cover object-center" width="2000" height="913" />
+    <img src={hero} alt="Eine Pflegekraft hält die Hände einer lächelnden Seniorin." class="absolute inset-0 h-full w-full object-cover object-center" width="2000" height="913" />
     <!-- Lesbarkeits-Overlay (Verlauf von links) – Inline-Style, garantiert gerendert -->
     <div class="absolute inset-0" style="background-image: linear-gradient(to right, rgba(19,40,60,0.92), rgba(19,40,60,0.66) 48%, rgba(19,40,60,0.16));"></div>
 
@@ -30,17 +30,16 @@ const hero = '/images/hero-care.jpg';
           nach Hause kommt.
         </h1>
         <p class="mt-6 max-w-xl text-lg text-brand-50">
-          Damit das Leben in den eigenen vier Wänden gelingt – mit Herz, Fachkompetenz und Menschen,
-          auf die Sie sich verlassen können. 7 Tage die Woche für Sie da.
+          Wir bieten häusliche Kranken- und Altenpflege in Reinickendorf und Pankow.
         </p>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row">
           <a href={`tel:${company.phoneHref}`} class="btn btn-primary text-lg"><Icon name="phone" class="h-5 w-5" />{company.phone}</a>
-          <a href="/kontakt/" class="btn btn-secondary text-lg">Kostenlose Beratung<Icon name="arrow" class="h-5 w-5" /></a>
+          <a href="/kontakt/" class="btn btn-secondary text-lg">Kontakt<Icon name="arrow" class="h-5 w-5" /></a>
         </div>
         <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-white/90">
-          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-400" /> Examinierte Fachkräfte</li>
-          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-400" /> Alle Kassen &amp; Pflegegrade</li>
-          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-400" /> Rund um die Uhr</li>
+          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-400" /> Qualifizierte Pflegekräfte</li>
+          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-400" /> Grund- und Behandlungspflege</li>
+          <li class="flex items-center gap-2"><Icon name="check-circle" class="h-5 w-5 text-accent-400" /> Reinickendorf und Pankow</li>
         </ul>
       </div>
     </div>

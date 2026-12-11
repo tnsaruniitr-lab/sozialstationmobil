@@ -7,27 +7,32 @@ const faqs = [
   {
     question: 'Wer hat Anspruch auf Verhinderungs- und Kurzzeitpflege?',
     answer:
-      'Anspruch besteht in der Regel ab Pflegegrad 2. Bei Pflegegrad 1 können diese Leistungen nicht direkt genutzt werden – hier steht aber der Entlastungsbetrag zur Verfügung.',
+      'Die Leistungen kommen ab Pflegegrad 2 infrage, sofern die weiteren Voraussetzungen erfüllt sind. Bei Pflegegrad 1 lässt sich der Entlastungsbetrag unter bestimmten Voraussetzungen für Kurzzeitpflege einsetzen.',
   },
   {
     question: 'Wie hoch sind die Leistungen?',
     answer:
-      'Seit dem 1. Juli 2025 gibt es für Verhinderungs- und Kurzzeitpflege einen gemeinsamen Jahresbetrag (Entlastungsbudget). Die genaue Höhe und die für Sie geltenden Bedingungen können sich durch Gesetzesänderungen verschieben – bitte erfragen Sie die aktuellen Beträge bei Ihrer Pflegekasse.',
+      'Für Verhinderungs- und Kurzzeitpflege gibt es einen gemeinsamen Jahresbetrag. Die Pflegekasse informiert über den verfügbaren Betrag, die Voraussetzungen und die Abrechnung.',
   },
   {
     question: 'Können Verhinderungs- und Kurzzeitpflege kombiniert werden?',
     answer:
-      'Ja. Seit der Reform 2025 lassen sich beide Leistungen flexibel aus einem gemeinsamen Budget kombinieren. Ihre Pflegekasse berät Sie zur konkreten Aufteilung.',
+      'Ja. Beide Leistungen können im Rahmen des gemeinsamen Jahresbetrags genutzt werden, wenn die jeweiligen Voraussetzungen erfüllt sind.',
   },
 ];
 ---
 <RatgeberArticle
   slug={a.slug}
   title="Verhinderungs- & Kurzzeitpflege: Auszeiten für pflegende Angehörige"
-  description="Verhinderungspflege und Kurzzeitpflege einfach erklärt: Voraussetzungen, der gemeinsame Jahresbetrag seit 2025 und wie pflegende Angehörige eine Auszeit organisieren. Ratgeber der Sozialstation Mobil Berlin."
-  excerpt={a.excerpt}
+  description="Verhinderungspflege und Kurzzeitpflege einfach erklärt: Voraussetzungen, der gemeinsame Jahresbetrag und die Planung von Ersatzpflege für Angehörige. Ratgeber der Sozialstation Mobil Berlin."
+  excerpt="Verhinderungspflege ersetzt vorübergehend eine private Pflegeperson. Kurzzeitpflege ist eine befristete vollstationäre Versorgung. Für beide Leistungen gibt es einen gemeinsamen Jahresbetrag."
   faqs={faqs}
   relatedServices={a.relatedServices}
+  sources={[
+    { label: "§ 39 SGB XI: Verhinderungspflege", href: "https://www.gesetze-im-internet.de/sgb_11/__39.html" },
+    { label: "§ 42 SGB XI: Kurzzeitpflege", href: "https://www.gesetze-im-internet.de/sgb_11/__42.html" },
+    { label: "§ 42a SGB XI: Gemeinsamer Jahresbetrag", href: "https://www.gesetze-im-internet.de/sgb_11/__42a.html" },
+  ]}
 >
   <p>
     Pflegende Angehörige leisten Großartiges – und brauchen selbst hin und wieder eine Pause.
@@ -39,8 +44,7 @@ const faqs = [
   <p>
     Die Verhinderungspflege (§ 39 SGB XI) springt ein, wenn eine pflegende Angehörige oder ein
     Angehöriger vorübergehend verhindert ist – etwa durch Urlaub, Krankheit oder einen Termin.
-    Die Pflege wird dann stundenweise oder tageweise von jemand anderem übernommen, während die
-    pflegebedürftige Person zu Hause bleibt.
+    Die Ersatzpflege kann je nach Bedarf stundenweise oder für längere Zeiträume organisiert werden.
   </p>
 
   <h2>Kurzzeitpflege: vorübergehend vollstationär</h2>
@@ -50,30 +54,26 @@ const faqs = [
     oder zur Überbrückung, bis die häusliche Pflege wieder organisiert ist.
   </p>
 
-  <h2>Neuregelung seit 2025: ein gemeinsames Budget</h2>
+  <h2>Der gemeinsame Jahresbetrag</h2>
   <p>
-    Mit der Pflegereform wurde die Nutzung deutlich vereinfacht: Seit dem <strong>1. Juli 2025</strong>
-    gibt es für Verhinderungs- und Kurzzeitpflege einen <strong>gemeinsamen Jahresbetrag</strong>
-    (Entlastungsbudget), aus dem beide Leistungen flexibel kombiniert werden können. Auch die früher
-    geforderte sechsmonatige Vorpflegezeit ist für die Verhinderungspflege entfallen.
+    Verhinderungs- und Kurzzeitpflege teilen sich einen <strong>gemeinsamen Jahresbetrag</strong> nach
+    § 42a SGB XI. Ausgaben für eine Leistungsart verringern den verbleibenden Betrag für die andere.
   </p>
   <p>
-    Da die konkreten Beträge und Bedingungen gesetzlich angepasst werden, nennen wir hier bewusst
-    keine festen Eurobeträge. Die aktuell für Sie gültigen Werte erfahren Sie bei Ihrer Pflegekasse –
-    oder Sie sprechen uns an, wir ordnen es gemeinsam ein.
+    Fragen Sie Ihre Pflegekasse nach dem verfügbaren Betrag und nach den Nachweisen, die sie für
+    die Erstattung braucht.
   </p>
 
   <h2>Was bedeutet das für Sie?</h2>
   <ul>
-    <li>Sie können als pflegende Angehörige planbar Urlaub machen oder zur Kur fahren.</li>
-    <li>Bei Krankheit der Pflegeperson ist die Versorgung trotzdem gesichert.</li>
-    <li>Das Budget lässt sich flexibel zwischen stundenweiser und stationärer Entlastung aufteilen.</li>
-    <li>Ergänzend steht allen Pflegegraden der <a href="/ratgeber/pflegekosten-pflegegrad/">Entlastungsbetrag</a> zur Verfügung.</li>
+    <li>Klären Sie, wer die Pflege vorübergehend übernehmen kann und wie lange die Vertretung gebraucht wird.</li>
+    <li>Dokumentieren Sie die Kosten und bewahren Sie die Belege auf.</li>
+    <li>Für bestimmte Angebote im Alltag kommt zusätzlich der <a href="/ratgeber/pflegekosten-pflegegrad/">Entlastungsbetrag</a> infrage.</li>
   </ul>
 
   <p>
     Wie wir Sie bei der stundenweisen Entlastung und Betreuung im Alltag unterstützen können,
     lesen Sie auf unserer Seite zu den <a href="/leistungen/entlastungsleistungen/">Entlastungsleistungen</a>.
-    Sprechen Sie uns an – wir finden gemeinsam eine Lösung, die zu Ihrer Familie passt.
+    Fragen zum konkreten Leistungsanspruch beantwortet Ihre Pflegekasse.
   </p>
 </RatgeberArticle>

@@ -11,7 +11,13 @@ yarn-error.log*
 pnpm-debug.log*
 # environment variables
 .env
+/.env.local
 .env.production
+# local review comments
+/.data/review-comments.json
+/.data/review-comments.*.tmp
+# local contact inquiry database and SQLite auxiliary files
+/.data/inquiries.sqlite*
 # generated OG source (output public/og-default.png is committed)
 scripts/og-source.svg
 

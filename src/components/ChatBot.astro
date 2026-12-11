@@ -2,8 +2,7 @@
 /**
  * Deterministischer Chat-Assistent (regelbasiert, zweisprachig DE/EN).
  * Läuft vollständig im Browser – keine KI, keine externen Requests.
- * Daten werden erst beim Absenden einer Rückruf-Anfrage versendet (per E-Mail,
- * mit Einwilligung). Für Produktion: an ein Formular-/CRM-Backend anbinden.
+ * Eine Kontaktanfrage öffnet eine vorbereitete Nachricht im E-Mail-Programm.
  */
 import Icon from './Icon.astro';
 import { company } from '../data/site';
@@ -47,8 +46,8 @@ const payload = {
     <div class="min-w-0 flex-1">
       <p id="cb-title" class="font-display text-sm font-bold leading-tight">Sozialstation Mobil</p>
       <p id="cb-subtitle" class="flex items-center gap-1.5 text-xs text-brand-100">
-        <span class="inline-block h-2 w-2 rounded-full bg-green-400"></span>
-        <span id="cb-online">Antwort meist sofort</span>
+        <span class="inline-block h-2 w-2 rounded-full bg-accent-300" aria-hidden="true"></span>
+        <span id="cb-online">Mo–Fr, 08:00–16:30 Uhr</span>
       </p>
     </div>
     <div class="flex items-center gap-1 rounded-full bg-white/10 p-0.5 text-xs font-bold">

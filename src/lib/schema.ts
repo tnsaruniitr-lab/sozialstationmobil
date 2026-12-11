@@ -1,21 +1,13 @@
 /**
  * JSON-LD Schema-Generatoren (schema.org).
- * Konsistente, strukturierte Daten sind entscheidend für AEO/GEO:
- * Antwort-Maschinen (Google AIO, ChatGPT, Perplexity …) lesen daraus
- * Identität, Standort, Leistungen und Antworten der Sozialstation Mobil aus.
+ * Verknüpft die Unternehmensdaten mit den sichtbaren Seiten und Leistungen.
  */
 import { company, services, openingHoursSpec, serviceAreas, faqs, seoDefaults, type Faq } from '../data/site';
 
-// Deploy-Domain (env-abhängig): hält Canonical, Sitemap & Schema-URLs konsistent
-// zur tatsächlich ausgelieferten Domain (Staging/Railway vs. Produktion).
-const SITE = (import.meta.env.SITE ?? 'https://sozialstationmobil.de').replace(/\/$/, '');
+const SITE = import.meta.env.SITE.replace(/\/$/, '');
 export const ORG_ID = `${SITE}/#organization`;
-export const PERSON_ID = `${SITE}/#person-jan-basche`;
+const PERSON_ID = `${SITE}/#person-jan-basche`;
 const WEBSITE_ID = `${SITE}/#website`;
-
-// Stand der letzten inhaltlichen Aktualisierung – speist Frische-Signale (dateModified).
-// Bei Inhaltsänderungen aktualisieren.
-export const LAST_UPDATED = '2026-05-30';
 
 /** Zentrale Unternehmens-Entität (MedicalBusiness / LocalBusiness) */
 export function organizationSchema() {
@@ -28,27 +20,17 @@ export function organizationSchema() {
     url: `${SITE}/`,
     logo: `${SITE}/favicon.svg`,
     image: `${SITE}/og-default.png`,
-    telephone: company.phone,
+    telephone: company.phoneHref,
+    faxNumber: company.fax,
     email: company.email,
-    priceRange: '€€',
-    currenciesAccepted: 'EUR',
-    slogan: company.claim,
-    knowsLanguage: ['de'],
-    medicalSpecialty: 'Geriatric',
     address: {
       '@type': 'PostalAddress',
       streetAddress: company.address.street,
       postalCode: company.address.postalCode,
       addressLocality: company.address.city,
-      addressRegion: company.address.district,
+      addressRegion: 'Berlin',
       addressCountry: company.address.country,
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: company.geo.lat,
-      longitude: company.geo.lng,
-    },
-    founder: { '@id': PERSON_ID },
     openingHoursSpecification: openingHoursSpec.map((s) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: s.days,
@@ -56,23 +38,26 @@ export function organizationSchema() {
       closes: s.closes,
     })),
     areaServed: serviceAreas.map((a) => ({ '@type': 'AdministrativeArea', name: a })),
-    sameAs: [company.social.facebook, company.social.instagram],
-    // Leistungen als availableService modelliert – nicht als Offer (Pflege ist
-    // kassenfinanziert und ohne festen Preis; Offer ohne price gilt als unvollständig).
-    availableService: services.map((s) => ({
-      '@type': 'Service',
-      '@id': `${SITE}/#service-${s.slug}`,
-      name: s.title,
-      serviceType: s.title,
-      description: s.short,
-      url: `${SITE}/leistungen/${s.slug}/`,
-      provider: { '@id': ORG_ID },
-    })),
+    sameAs: ['https://sozialstationmobil.de/', company.social.facebook, company.social.instagram],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Pflege- und Betreuungsleistungen',
+      itemListElement: services.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `${SITE}/#service-${service.slug}`,
+          name: service.title,
+          url: `${SITE}/leistungen/${service.slug}/`,
+          provider: { '@id': ORG_ID },
+        },
+      })),
+    },
   };
 }
 
-/** Geschäftsführer als eigenständige Person-Entität (E-E-A-T / YMYL). */
-export function personSchema() {
+/** Geschäftsführer als eigenständige Person-Entität. */
+function personSchema() {
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
@@ -80,12 +65,6 @@ export function personSchema() {
     honorificPrefix: 'Dr.',
     jobTitle: 'Geschäftsführer',
     worksFor: { '@id': ORG_ID },
-    url: `${SITE}/team/`,
-    // Doktortitel laut Namensführung; ausstellende Institution vom Betreiber ergänzbar.
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      credentialCategory: 'Doktortitel',
-    },
   };
 }
 
@@ -100,7 +79,7 @@ export function websiteSchema() {
   };
 }
 
-/** WebPage-Knoten mit Frische-Signal (dateModified) – relevant für AEO-Aktualität */
+/** WebPage-Knoten für die einzelnen Seiten */
 export function webPageSchema(opts: { url: string; name: string; description: string }) {
   return {
     '@type': 'WebPage',
@@ -111,9 +90,7 @@ export function webPageSchema(opts: { url: string; name: string; description: st
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORG_ID },
     inLanguage: 'de-DE',
-    datePublished: LAST_UPDATED,
-    dateModified: LAST_UPDATED,
-    primaryImageOfPage: `${SITE}/og-default.png`,
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-default.png` },
   };
 }
 
@@ -135,13 +112,13 @@ export function serviceSchema(opts: {
     areaServed: serviceAreas.map((a) => ({ '@type': 'AdministrativeArea', name: a })),
     availableChannel: {
       '@type': 'ServiceChannel',
-      servicePhone: company.phone,
+      servicePhone: { '@type': 'ContactPoint', telephone: company.phoneHref },
       serviceUrl: `${SITE}/kontakt/`,
     },
   };
 }
 
-/** Ratgeber-Artikel als Article-Schema (Frische + Urheberschaft → gut für AEO) */
+/** Ratgeber-Artikel als Article-Schema */
 export function articleSchema(opts: { headline: string; description: string; url: string }) {
   return {
     '@type': 'Article',
@@ -150,9 +127,6 @@ export function articleSchema(opts: { headline: string; description: string; url
     image: `${SITE}/og-default.png`,
     mainEntityOfPage: { '@id': `${opts.url}#webpage` },
     inLanguage: 'de-DE',
-    datePublished: LAST_UPDATED,
-    dateModified: LAST_UPDATED,
-    author: { '@id': PERSON_ID },
     publisher: { '@id': ORG_ID },
     about: { '@id': ORG_ID },
   };
@@ -171,7 +145,7 @@ export function breadcrumbSchema(items: { name: string; href: string }[]) {
   };
 }
 
-/** FAQ-Schema (sehr wertvoll für AEO – direkte Frage/Antwort-Paare) */
+/** Strukturierte Frage-Antwort-Paare aus der sichtbaren FAQ. */
 export function faqSchema(items: Faq[] = faqs) {
   return {
     '@type': 'FAQPage',
