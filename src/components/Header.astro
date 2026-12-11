@@ -110,6 +110,7 @@ const topLevel = nav.filter((n) => n.label !== 'Startseite');
       <button
         type="button"
         id="menu-open"
+        data-review-native
         class="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-700 lg:hidden"
         aria-label="Menü öffnen"
         aria-expanded="false"
@@ -119,9 +120,10 @@ const topLevel = nav.filter((n) => n.label !== 'Startseite');
       </button>
     </nav>
   </div>
+</header>
 
   <!-- Mobile-Menü -->
-  <div id="mobile-menu" class="fixed inset-0 z-[60] hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Hauptmenü">
+  <dialog id="mobile-menu" data-review-native class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 backdrop:bg-transparent lg:hidden" aria-label="Hauptmenü">
     <div id="menu-backdrop" class="absolute inset-0 bg-brand-950/50 backdrop-blur-sm"></div>
     <div class="absolute right-0 top-0 flex h-full w-[88%] max-w-sm flex-col bg-white shadow-2xl">
       <div class="flex items-center justify-between border-b border-sand-200 p-4">
@@ -131,6 +133,7 @@ const topLevel = nav.filter((n) => n.label !== 'Startseite');
           id="menu-close"
           class="grid h-12 w-12 place-items-center rounded-full bg-sand-100 text-ink"
           aria-label="Menü schließen"
+          autofocus
         >
           <Icon name="close" class="h-6 w-6" />
         </button>
@@ -169,6 +172,13 @@ const topLevel = nav.filter((n) => n.label !== 'Startseite');
                 </li>
               )
             )}
+          <li class="mt-2 border-t border-sand-200 pt-2">
+            <a
+              href="/impressum/"
+              class="block rounded-2xl px-4 py-3 text-lg font-semibold text-brand-800 hover:bg-sand-50"
+              aria-current={isActive('/impressum/') ? 'page' : undefined}
+            >Impressum</a>
+          </li>
         </ul>
       </nav>
       <div class="space-y-3 border-t border-sand-200 p-4">
@@ -183,32 +193,36 @@ const topLevel = nav.filter((n) => n.label !== 'Startseite');
         </div>
       </div>
     </div>
-  </div>
-</header>
+  </dialog>
+
+<style is:global>
+  html:has(#mobile-menu[open]) { overflow: hidden; }
+</style>
 
 <script>
-  const menu = document.getElementById('mobile-menu');
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu');
   const openBtn = document.getElementById('menu-open');
   const closeBtn = document.getElementById('menu-close');
   const backdrop = document.getElementById('menu-backdrop');
 
   const open = () => {
-    menu?.classList.remove('hidden');
+    if (!menu || menu.open) return;
+    menu.showModal();
     openBtn?.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
   };
   const close = () => {
-    menu?.classList.add('hidden');
-    openBtn?.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    if (menu?.open) menu.close();
   };
 
   openBtn?.addEventListener('click', open);
   closeBtn?.addEventListener('click', close);
   backdrop?.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !menu?.classList.contains('hidden')) close();
+  menu?.addEventListener('close', () => {
+    openBtn?.setAttribute('aria-expanded', 'false');
+    openBtn?.focus({ preventScroll: true });
   });
-  // Beim Klick auf einen Link schließen
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', ({ matches }) => {
+    if (matches) close();
+  });
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
 </script>

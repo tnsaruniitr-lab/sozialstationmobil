@@ -111,9 +111,12 @@ import Icon from './Icon.astro';
   #review-comments [hidden], #review-selection-action[hidden], #review-pin-layer[hidden], #review-pin-popover[hidden], .review-pin[hidden] { display: none; }
   #review-panel[data-composing] { width: min(17rem, calc(100vw - 2rem)); }
   html.review-mode-on :is(body, body > header, #hauptinhalt, body > footer),
-  html.review-mode-on :is(body > header, #hauptinhalt, body > footer) :is(a, button, input, select, summary, textarea, label, [role='button']) { cursor: crosshair; }
+  html.review-mode-on :is(body > header, #hauptinhalt, body > footer) :is(a, button, input, select, summary, textarea, label, [role='button']):not(:where([data-review-native], [data-review-native] *)) { cursor: crosshair; }
   html.review-mode-on :is(#hero-background-switch,#hero-flip-toggle) :is(button, label, summary),
-  html.review-mode-on #hero-flip-toggle, .review-pin { cursor: pointer; }
+  html.review-mode-on #hero-flip-toggle,
+  html.review-mode-on :is(a, button, summary)[data-review-native],
+  html.review-mode-on [data-review-native] :is(a, button, summary),
+  .review-pin { cursor: pointer; }
   .review-pin {
     position: absolute;
     display: grid;
@@ -194,7 +197,7 @@ import Icon from './Icon.astro';
   const pinPopoverClose = document.querySelector<HTMLButtonElement>('#review-pin-popover-close');
   const dateFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
   const storageKey = 'reviewCommentMode';
-  const ignoreClick = '#review-comments, #review-selection-action, #review-pin-layer, #cb-panel, #cb-launcher, #theme-switch, #hero-background-switch, #hero-flip-toggle';
+  const ignoreClick = '#review-comments, #review-selection-action, #review-pin-layer, #cb-panel, #cb-launcher, #theme-switch, #hero-background-switch, #hero-flip-toggle, [data-review-native]';
   const regions: Record<Region, Element | null> = {
     header: document.body.querySelector(':scope > header'),
     main,
